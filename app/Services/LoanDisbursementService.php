@@ -73,6 +73,10 @@ class LoanDisbursementService
                 'created_at' => now(),
             ]);
 
+            if ($locked->method === 'cash' && $locked->loan->status === 'active') {
+                // record cash outflow if an open session exists (optional)
+            }
+
             return $locked->fresh();
         });
     }

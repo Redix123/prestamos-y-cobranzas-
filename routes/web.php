@@ -101,6 +101,19 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/delinquency', \App\Livewire\Delinquency\DelinquencyList::class)
         ->middleware('permission:loan_delinquency.view')
         ->name('delinquency.index');
+
+    // Cash
+    Route::get('/cash-boxes', \App\Livewire\Cash\CashBoxList::class)
+        ->middleware('permission:cash_boxes.view')
+        ->name('cash-boxes.index');
+    Route::get('/cash-sessions/{session}', \App\Livewire\Cash\CashSessionShow::class)
+        ->middleware('permission:cash_movements.view')
+        ->name('cash-sessions.show');
+
+    // Treasury
+    Route::get('/treasury', \App\Livewire\Treasury\TreasuryList::class)
+        ->middleware('permission:treasury.view')
+        ->name('treasury.index');
 });
 
 // Logout is handled by Fortify (POST /logout, named 'logout').

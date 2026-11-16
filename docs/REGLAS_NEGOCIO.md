@@ -62,6 +62,15 @@
 - ✅ Respaldo y recuperación.
 - ✅ No almacenar credenciales en código ni documentación.
 
+## M. Caja y tesorería (implementado)
+- ✅ Una sesión abierta por caja.
+- ✅ Saldo inicial separado de movimientos.
+- ✅ Movimientos inmutables con UUID.
+- ✅ Transferencias no incrementan efectivo.
+- ✅ Arqueo con diferencia auditable.
+- ✅ Sesión cerrada inmutable.
+- ⚠️ Conciliación bancaria real: pendiente.
+
 ## L. Pagos y morosidad (implementado)
 - ✅ Pagos normal, parcial, anticipo, cancelación total.
 - ✅ Reversiones auditadas.

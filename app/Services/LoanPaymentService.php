@@ -126,6 +126,21 @@ class LoanPaymentService
                 'created_at' => now(),
             ]);
 
+            if (!empty($data['cash_session_id']) && ($data['payment_method'] ?? 'cash') === 'cash') {
+                $session = \App\Models\CashSession::find($data['cash_session_id']);
+                if ($session && $session->status === 'open') {
+                    app(\App\Services\CashMovementService::class)->record($session, [
+                        'movement_type' => 'loan_payment',
+                        'direction' => 'inflow',
+                        'amount' => $amount,
+                        'source_type' => 'loan_payment',
+                        'source_id' => $payment->id,
+                        'description' => 'Pago '.$paymentNumber,
+                        'operation_uuid' => $payment->operation_uuid,
+                    ], $actorId);
+                }
+            }
+
             return $payment->fresh();
         });
     }

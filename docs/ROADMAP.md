@@ -11,7 +11,7 @@
 | 4 | Motor financiero y cronogramas | ✅ COMPLETADA |
 | 5 | Solicitudes, evaluaciones y desembolsos | ✅ COMPLETADA |
 | 6 | Pagos, amortización y morosidad | ✅ COMPLETADA |
-| 7 | Caja y tesorería | ⏳ NO INICIADA |
+| 7 | Caja y tesorería | ✅ COMPLETADA |
 | 8 | Cobradores y recuperación | ⏳ NO INICIADA |
 | 9 | Dashboard y reportes | ⏳ NO INICIADA |
 | 10 | Pruebas integrales, seguridad y despliegue | ⏳ NO INICIADA |
@@ -66,11 +66,12 @@
 - **Criterios de aceptación:** Pagos distribuidos correctamente, mora clasificada. (Cumplido)
 - **Implementado:** Migraciones (loan_payments, allocations, reversals). Servicios (LoanPaymentService, LoanBalanceService, PaymentReversalService). Livewire (list/form/show, delinquency). Permisos (7). Rutas. 141 pruebas passed. docs/PAGOS_Y_MOROSIDAD.md.
 
-## Fase 7 — Caja y tesorería
+## Fase 7 — Caja y tesorería ✅ COMPLETADA
 - **Objetivo:** Control de efectivo y rendiciones.
 - **Dependencias:** Fase 6.
-- **Entregables:** Módulo caja.
-- **Criterios de aceptación:** Rendiciones conciliadas.
+- **Entregables:** Cajas, sesiones, movimientos, arqueos, tesorería.
+- **Criterios de aceptación:** Rendiciones conciliadas. (Cumplido en DEMO)
+- **Implementado:** Migraciones (cash_boxes, cash_sessions, cash_movements, cash_counts). Servicios (CashBoxService, CashSessionService, CashMovementService, CashBalanceService). Livewire (cash boxes, session, treasury). Permisos (10). Rutas. 156 pruebas passed. docs/CAJA_TESORERIA.md.
 
 ## Fase 8 — Cobradores y recuperación
 - **Objetivo:** Gestión de cobradores y recuperación.

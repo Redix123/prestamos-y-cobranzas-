@@ -33,6 +33,12 @@
                 @can('loan_delinquency.view')
                     <a href="{{ route('delinquency.index') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-800 {{ request()->routeIs('delinquency.*') ? 'bg-slate-800' : '' }}">Cartera vencida</a>
                 @endcan
+                @can('cash_boxes.view')
+                    <a href="{{ route('cash-boxes.index') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-800 {{ request()->routeIs('cash-boxes.*') || request()->routeIs('cash-sessions.*') ? 'bg-slate-800' : '' }}">Cajas</a>
+                @endcan
+                @can('treasury.view')
+                    <a href="{{ route('treasury.index') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-800 {{ request()->routeIs('treasury.*') ? 'bg-slate-800' : '' }}">Tesorería</a>
+                @endcan
                 <span class="block px-3 py-2 text-slate-500">Cronogramas <span class="text-xs">(Próximamente)</span></span>
                 <span class="block px-3 py-2 text-slate-500">Cobranzas <span class="text-xs">(Próximamente)</span></span>
                 <span class="block px-3 py-2 text-slate-500">Caja y tesorería <span class="text-xs">(Próximamente)</span></span>

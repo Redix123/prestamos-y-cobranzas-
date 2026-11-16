@@ -67,6 +67,7 @@ El modelo de IA tiene capacidad limitada. Evitar operaciones extensas, análisis
 - Los desembolsos reales están deshabilitados por defecto.
 - Los pagos reales están limitados a entorno DEMO.
 - No revertir pagos sin permiso especial.
+- No editar saldos de caja directamente.
 - Preferir Livewire para UI interactiva.
 - Usar Tailwind CSS para estilos.
 - Documentar cambios en README.md sin eliminar información existente.
