@@ -12,7 +12,9 @@
             <div class="px-6 py-5 text-lg font-bold border-b border-slate-700">Préstamos y Cobranzas</div>
             <nav class="flex-1 px-3 py-4 space-y-1 text-sm">
                 <a href="{{ route('dashboard') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-800 {{ request()->routeIs('dashboard') ? 'bg-slate-800' : '' }}">Dashboard</a>
-                <span class="block px-3 py-2 text-slate-500">Clientes <span class="text-xs">(Próximamente)</span></span>
+                @can('customers.view')
+                    <a href="{{ route('customers.index') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-800 {{ request()->routeIs('customers.*') ? 'bg-slate-800' : '' }}">Clientes</a>
+                @endcan
                 <span class="block px-3 py-2 text-slate-500">Préstamos <span class="text-xs">(Próximamente)</span></span>
                 <span class="block px-3 py-2 text-slate-500">Cronogramas <span class="text-xs">(Próximamente)</span></span>
                 <span class="block px-3 py-2 text-slate-500">Cobranzas <span class="text-xs">(Próximamente)</span></span>

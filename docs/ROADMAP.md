@@ -6,7 +6,7 @@
 |---|---|---|
 | 0 | Preparación de Laravel y Git | ✅ COMPLETADA |
 | 1 | Base de datos, autenticación, roles y estructura administrativa | ✅ COMPLETADA |
-| 2 | Clientes y expedientes | ⏳ NO INICIADA |
+| 2 | Clientes y expedientes | ✅ COMPLETADA |
 | 3 | Productos crediticios y tasas | ⏳ NO INICIADA |
 | 4 | Motor financiero y cronogramas | ⏳ NO INICIADA |
 | 5 | Solicitudes, evaluaciones y desembolsos | ⏳ NO INICIADA |
@@ -31,11 +31,12 @@
 - **Avance verificado:** Conexión a MariaDB 11.8.9 confirmada (dev: prestamos_cobranzas_dev, test: prestamos_cobranzas_test, puerto 3308). phpunit.xml ajustado para usar .env.testing.
 - **Implementado:** Livewire 4.4, Fortify 1.42, Spatie Permission 6.25.0. Migraciones (users, cache, jobs, two-factor, passkeys, permission tables). Roles (superadmin, gerente, analista, cajero, cobrador, auditor) y permisos iniciales. Comando `app:make-superadmin`. Login, dashboard, layout admin, rutas protegidas. Pruebas de autenticación y permisos (13 passed).
 
-## Fase 2 — Clientes y expedientes
+## Fase 2 — Clientes y expedientes ✅ COMPLETADA
 - **Objetivo:** CRUD de clientes y expedientes documentales.
 - **Dependencias:** Fase 1.
-- **Entregables:** Módulo clientes, expedientes.
-- **Criterios de aceptación:** Registro y consulta de clientes con expediente.
+- **Entregables:** Módulo clientes, expedientes, documentos privados, auditoría.
+- **Criterios de aceptación:** Registro y consulta de clientes con expediente. (Cumplido)
+- **Implementado:** Migraciones (customers, addresses, documents, events). Modelos + CustomerService. Livewire (list/form/show). Permisos (8 nuevos). Rutas REST. Documentos privados con descarga autenticada. Pruebas (41 passed).
 
 ## Fase 3 — Productos crediticios y tasas
 - **Objetivo:** Definición de productos y condiciones versionadas.

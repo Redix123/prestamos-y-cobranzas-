@@ -166,6 +166,10 @@ Empresa prestamista peruana con operaciones de crédito a personas naturales y/o
 - Notificaciones (SMS/WhatsApp/email).
 - Conciliación bancaria.
 
+## Estado de implementación
+- Fase 1: ✅ Autenticación, roles, layout admin.
+- Fase 2: ✅ Clientes y expedientes (CRUD, documentos privados, auditoría, búsqueda/paginación).
+
 ## 15. Fuera del alcance inicial
 - SaaS multiempresa.
 - Contabilidad completa (asientos contables).

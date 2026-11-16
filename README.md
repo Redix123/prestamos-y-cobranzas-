@@ -100,6 +100,11 @@ Sistema web de préstamos y cobranzas para una empresa prestamista peruana. Moda
 ### Advertencia
 Los datos financieros son sensibles. No usar datos reales en desarrollo ni pruebas. No publicar credenciales.
 
+## Servidor local (usar --no-reload en este entorno)
+```
+C:\php84\php.exe artisan serve --port=8080 --no-reload
+```
+
 ## Ejecución de la Fase 1
 
 ### PHP 8.4 (obligatorio para este proyecto)

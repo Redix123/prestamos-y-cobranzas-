@@ -21,19 +21,28 @@ class RoleAndPermissionSeeder extends Seeder
             'settings.view',
             'settings.update',
             'audit.view',
+            'customers.view',
+            'customers.create',
+            'customers.update',
+            'customers.change_status',
+            'customers.documents.view',
+            'customers.documents.upload',
+            'customers.documents.remove',
+            'customers.history.view',
         ];
 
         foreach ($permissions as $permission) {
             Permission::firstOrCreate(['name' => $permission, 'guard_name' => 'web']);
         }
 
+        $customerAll = ['customers.view','customers.create','customers.update','customers.change_status','customers.documents.view','customers.documents.upload','customers.documents.remove','customers.history.view'];
         $roles = [
             'superadmin' => $permissions,
-            'gerente' => ['dashboard.view', 'users.view', 'audit.view'],
-            'analista' => ['dashboard.view'],
+            'gerente' => array_merge(['dashboard.view','users.view','audit.view'], $customerAll),
+            'analista' => array_merge(['dashboard.view'], $customerAll),
             'cajero' => ['dashboard.view'],
             'cobrador' => ['dashboard.view'],
-            'auditor' => ['dashboard.view', 'audit.view'],
+            'auditor' => ['dashboard.view', 'audit.view', 'customers.view', 'customers.history.view'],
         ];
 
         foreach ($roles as $roleName => $rolePermissions) {

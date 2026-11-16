@@ -21,6 +21,24 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/settings', [SettingController::class, 'index'])
         ->middleware('permission:settings.view')
         ->name('settings.index');
+
+    // Customers
+    Route::get('/customers', \App\Livewire\Customers\CustomerList::class)
+        ->middleware('permission:customers.view')
+        ->name('customers.index');
+    Route::get('/customers/create', \App\Livewire\Customers\CustomerForm::class)
+        ->middleware('permission:customers.create')
+        ->name('customers.create');
+    Route::get('/customers/{customer}', \App\Livewire\Customers\CustomerShow::class)
+        ->middleware('permission:customers.view')
+        ->name('customers.show');
+    Route::get('/customers/{customer}/edit', \App\Livewire\Customers\CustomerForm::class)
+        ->middleware('permission:customers.update')
+        ->name('customers.edit');
+
+    Route::get('/customers/{customer}/documents/{document}/download', [\App\Http\Controllers\CustomerDocumentController::class, 'download'])
+        ->middleware('permission:customers.documents.view')
+        ->name('customers.documents.download');
 });
 
 // Logout is handled by Fortify (POST /logout, named 'logout').

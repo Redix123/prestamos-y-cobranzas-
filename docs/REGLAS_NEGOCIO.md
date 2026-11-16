@@ -62,6 +62,16 @@
 - ✅ Respaldo y recuperación.
 - ✅ No almacenar credenciales en código ni documentación.
 
+## H. Clientes y expedientes (implementado)
+- ✅ Persona natural o jurídica.
+- ✅ DNI 8 dígitos, RUC 11 dígitos con dígito verificador.
+- ✅ Sin duplicados de tipo+documento.
+- ✅ Código interno único (CUST-XXXXXX).
+- ✅ Estados activo/inactivo, sin eliminación física.
+- ✅ Documentos privados (PDF/JPG/PNG, máx 5MB), descarga autenticada.
+- ✅ Auditoría de eventos (creación, edición, estado, documentos).
+- ✅ Paginación server-side.
+
 ## Decisiones pendientes de validación
 1. Tasa de interés moratorio máxima permitida en Perú.
 2. Tratamiento de feriados y fines de semana en cronogramas.
