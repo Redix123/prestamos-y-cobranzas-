@@ -47,8 +47,8 @@ El modelo de IA tiene capacidad limitada. Evitar operaciones extensas, análisis
 - README.md
 
 ## Entorno
-- PHP 8.2.12 (XAMPP)
-- Composer 2.10.2
+- PHP 8.4.26 (C:\php84\php.exe) — OBLIGATORIO. No usar PHP 8.2 de XAMPP.
+- Composer 2.10.2 (invocar con C:\php84\php.exe .../composer.phar)
 - Node.js v24.14.1 / npm 11.11.0
 - MariaDB 11.8.9 (servicio Windows "MariaDB", host 127.0.0.1, puerto 3308)
 - SQLite disponible para desarrollo local (database/database.sqlite)

@@ -84,7 +84,7 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 Sistema web de préstamos y cobranzas para una empresa prestamista peruana. Modalidades de pago: diario, semanal y mensual.
 
 ### Stack tecnológico
-- **Confirmado:** PHP 8.2.12, Laravel 12.72.0, Composer 2.10.2, Node.js 24.14.1, npm 11.11.0, Git.
+- **Confirmado:** PHP 8.4.26 (C:\php84\php.exe), Laravel 12.72.0, Composer 2.10.2, Node.js 24.14.1, npm 11.11.0, Git.
 - **Planificado:** Livewire, Tailwind CSS, PWA (fase posterior), MariaDB 11.8.9 (independiente, puerto 3308).
 
 ### Estado actual del desarrollo
@@ -102,9 +102,28 @@ Los datos financieros son sensibles. No usar datos reales en desarrollo ni prueb
 
 ## Ejecución de la Fase 1
 
+### PHP 8.4 (obligatorio para este proyecto)
+El sistema tiene PHP 8.2 (XAMPP), 8.3 y 8.4. Usar siempre PHP 8.4:
+```
+C:\php84\php.exe -v
+```
+Composer:
+```
+C:\php84\php.exe C:\ProgramData\ComposerSetup\bin\composer.phar install
+```
+Artisan:
+```
+C:\php84\php.exe artisan serve
+```
+Pruebas:
+```
+C:\php84\php.exe artisan test
+```
+No usar `php` a secas (resolvería a PHP 8.2 de XAMPP).
+
 ### Instalar dependencias
 ```
-composer install
+C:\php84\php.exe C:\ProgramData\ComposerSetup\bin\composer.phar install
 npm install
 ```
 
