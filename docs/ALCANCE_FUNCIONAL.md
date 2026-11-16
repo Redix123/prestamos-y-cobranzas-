@@ -175,6 +175,7 @@ Empresa prestamista peruana con operaciones de crédito a personas naturales y/o
 - Fase 6: ✅ Pagos (normal/parcial/anticipo/cancelación), reversiones, morosidad.
 - Fase 7: ✅ Caja, sesiones, movimientos, arqueos, tesorería (DEMO).
 - Fase 8: ✅ Cobradores, asignaciones, gestiones, pagos en campo, custodia, rendiciones (DEMO).
+- Fase 9: ✅ Dashboard financiero, reportes, exportación CSV.
 
 ## 15. Fuera del alcance inicial
 - SaaS multiempresa.

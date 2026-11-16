@@ -77,6 +77,14 @@
                     <div><label class="block text-sm font-medium">Medio</label><input wire:model="disb_method" type="text" class="mt-1 w-full rounded-lg border-slate-300"></div>
                     <div><label class="block text-sm font-medium">Referencia</label><input wire:model="disb_reference" type="text" class="mt-1 w-full rounded-lg border-slate-300"></div>
                     <div><label class="block text-sm font-medium">Evidencia (opcional)</label><input wire:model="disb_evidence" type="file" class="mt-1 w-full"></div>
+                    <div><label class="block text-sm font-medium">Sesión de caja (opcional)</label>
+                        <select wire:model="cash_session_id" class="mt-1 w-full rounded-lg border-slate-300">
+                            <option value="">Ninguna</option>
+                            @foreach (\App\Models\CashSession::where('status','open')->get() as $s)
+                                <option value="{{ $s->id }}">Sesión #{{ $s->id }}</option>
+                            @endforeach
+                        </select>
+                    </div>
                 </div>
                 <button wire:click="prepareDisbursement" class="bg-blue-700 text-white px-4 py-2 rounded-lg">Preparar desembolso</button>
             @endcan

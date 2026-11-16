@@ -24,6 +24,7 @@ class LoanShow extends Component
     public string $disb_amount = '';
     public $disb_evidence;
     public ?int $selectedDisbursement = null;
+    public ?int $cash_session_id = null;
 
     public function mount(Loan $loan): void
     {
@@ -65,7 +66,7 @@ class LoanShow extends Component
     {
         abort_unless($this->selectedDisbursement, 422);
         $disb = LoanDisbursement::findOrFail($this->selectedDisbursement);
-        $service->confirm($disb, Auth::id(), true);
+        $service->confirm($disb, Auth::id(), true, $this->cash_session_id);
         $this->loan->refresh()->load(['disbursements', 'events.actor']);
         session()->flash('success', 'Desembolso confirmado (DEMO).');
     }

@@ -10,9 +10,9 @@ Route::get('/', function () {
 });
 
 Route::middleware(['auth'])->group(function () {
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
+    Route::get('/dashboard', \App\Livewire\Dashboard::class)
+        ->middleware('permission:dashboard.financial.view')
+        ->name('dashboard');
 
     Route::get('/users', [UserController::class, 'index'])
         ->middleware('permission:users.view')
@@ -114,6 +114,17 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/treasury', \App\Livewire\Treasury\TreasuryList::class)
         ->middleware('permission:treasury.view')
         ->name('treasury.index');
+
+    // Reports
+    Route::get('/reports', \App\Livewire\Reports\ReportsIndex::class)
+        ->middleware('permission:reports.view')
+        ->name('reports.index');
+    Route::get('/reports/portfolio.csv', [\App\Http\Controllers\ReportController::class, 'portfolioCsv'])
+        ->middleware('permission:reports.portfolio')
+        ->name('reports.portfolio.csv');
+    Route::get('/reports/treasury.csv', [\App\Http\Controllers\ReportController::class, 'treasuryCsv'])
+        ->middleware('permission:reports.treasury')
+        ->name('reports.treasury.csv');
 
     // Collections (admin)
     Route::get('/collection-assignments', \App\Livewire\Collections\CollectionAssignmentList::class)

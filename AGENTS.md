@@ -69,6 +69,7 @@ El modelo de IA tiene capacidad limitada. Evitar operaciones extensas, análisis
 - No revertir pagos sin permiso especial.
 - No editar saldos de caja directamente.
 - Promesas de pago no son pagos; no alterar saldos.
+- Los reportes son de solo lectura; no modificar datos.
 - Preferir Livewire para UI interactiva.
 - Usar Tailwind CSS para estilos.
 - Documentar cambios en README.md sin eliminar información existente.

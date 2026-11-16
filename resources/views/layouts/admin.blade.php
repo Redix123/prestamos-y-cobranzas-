@@ -39,6 +39,9 @@
                 @can('treasury.view')
                     <a href="{{ route('treasury.index') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-800 {{ request()->routeIs('treasury.*') ? 'bg-slate-800' : '' }}">Tesorería</a>
                 @endcan
+                @can('reports.view')
+                    <a href="{{ route('reports.index') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-800 {{ request()->routeIs('reports.*') ? 'bg-slate-800' : '' }}">Reportes</a>
+                @endcan
                 @can('collection_assignments.view')
                     <a href="{{ route('collection-assignments.index') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-800 {{ request()->routeIs('collection-assignments.*') ? 'bg-slate-800' : '' }}">Asignaciones</a>
                 @endcan
@@ -74,6 +77,7 @@
             </header>
             <main class="flex-1 p-6">
                 @yield('content')
+                {{ $slot ?? '' }}
             </main>
         </div>
     </div>

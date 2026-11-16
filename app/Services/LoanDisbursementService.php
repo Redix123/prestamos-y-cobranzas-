@@ -40,7 +40,7 @@ class LoanDisbursementService
         });
     }
 
-    public function confirm(LoanDisbursement $disb, int $actorId, bool $allowInProduction = false): LoanDisbursement
+    public function confirm(LoanDisbursement $disb, int $actorId, bool $allowInProduction = false, ?int $cashSessionId = null): LoanDisbursement
     {
         $loan = $disb->loan;
         // production guard: disabled unless explicitly allowed
@@ -48,7 +48,7 @@ class LoanDisbursementService
             throw new \RuntimeException('Desembolsos deshabilitados en producción.');
         }
 
-        return DB::transaction(function () use ($disb, $loan, $actorId) {
+        return DB::transaction(function () use ($disb, $loan, $actorId, $cashSessionId) {
             $locked = LoanDisbursement::lockForUpdate()->find($disb->id);
             abort_if($locked->status !== 'pending', 422, 'El desembolso no está pendiente.');
             if (LoanDisbursement::where('loan_id', $loan->id)->where('status', 'confirmed')->where('id', '!=', $disb->id)->exists()) {
@@ -73,8 +73,18 @@ class LoanDisbursementService
                 'created_at' => now(),
             ]);
 
-            if ($locked->method === 'cash' && $locked->loan->status === 'active') {
-                // record cash outflow if an open session exists (optional)
+            if ($cashSessionId && $locked->method === 'cash') {
+                $session = \App\Models\CashSession::find($cashSessionId);
+                if ($session && $session->status === 'open') {
+                    app(\App\Services\CashMovementService::class)->record($session, [
+                        'movement_type' => 'loan_disbursement',
+                        'direction' => 'outflow',
+                        'amount' => $locked->amount,
+                        'source_type' => 'loan_disbursement',
+                        'source_id' => $locked->id,
+                        'description' => 'Desembolso '.$loan->loan_number,
+                    ], $actorId);
+                }
             }
 
             return $locked->fresh();

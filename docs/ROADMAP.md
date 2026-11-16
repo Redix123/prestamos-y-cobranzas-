@@ -13,7 +13,7 @@
 | 6 | Pagos, amortización y morosidad | ✅ COMPLETADA |
 | 7 | Caja y tesorería | ✅ COMPLETADA |
 | 8 | Cobradores y recuperación | ✅ COMPLETADA |
-| 9 | Dashboard y reportes | ⏳ NO INICIADA |
+| 9 | Dashboard y reportes | ✅ COMPLETADA |
 | 10 | Pruebas integrales, seguridad y despliegue | ⏳ NO INICIADA |
 
 ---
@@ -80,11 +80,12 @@
 - **Criterios de aceptación:** Asignación y rendición funcionando. (Cumplido en DEMO)
 - **Implementado:** Migraciones (6 tablas). Servicios (CollectionAssignmentService, CollectorCashService, CollectorSettlementService). Livewire (assignments, collector dashboard/portfolio/actions/settlements, settlement review). Permisos (10). Rutas. 175 pruebas passed. docs/GESTION_COBRADORES.md.
 
-## Fase 9 — Dashboard y reportes
+## Fase 9 — Dashboard y reportes ✅ COMPLETADA
 - **Objetivo:** Indicadores y reportes gerenciales.
 - **Dependencias:** Fase 6, 7, 8.
-- **Entregables:** Dashboard, reportes.
-- **Criterios de aceptación:** Reportes exportables y correctos.
+- **Entregables:** Dashboard financiero, reportes, exportación CSV.
+- **Criterios de aceptación:** Reportes exportables y correctos. (Cumplido)
+- **Implementado:** FinancialDashboardService, Livewire Dashboard, ReportController, ReportsIndex. Permisos (11). Rutas. Integración desembolsos-caja (opcional). 186 pruebas passed. docs/REPORTES_FINANCIEROS.md.
 
 ## Fase 10 — Pruebas integrales, seguridad y despliegue
 - **Objetivo:** Hardening, pruebas y puesta en producción.

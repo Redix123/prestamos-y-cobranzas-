@@ -74,6 +74,16 @@ class RoleAndPermissionSeeder extends Seeder
             'collector_settlements.create',
             'collector_settlements.view',
             'collector_settlements.approve',
+            'reports.view',
+            'reports.portfolio',
+            'reports.payments',
+            'reports.delinquency',
+            'reports.disbursements',
+            'reports.treasury',
+            'reports.collectors',
+            'reports.audit',
+            'reports.export',
+            'dashboard.financial.view',
         ];
 
         foreach ($permissions as $permission) {
@@ -99,13 +109,14 @@ class RoleAndPermissionSeeder extends Seeder
         $treasuryView = ['treasury.view','treasury.reconcile'];
         $collView = ['collection_assignments.view','collection_actions.view','collector_dashboard.view','collector_settlements.view'];
         $collManage = ['collection_assignments.manage','collection_actions.create','collection_promises.manage','collector_payments.create','collector_settlements.create','collector_settlements.approve'];
+        $reportView = ['reports.view','reports.portfolio','reports.payments','reports.delinquency','reports.disbursements','reports.treasury','reports.collectors','reports.audit','reports.export','dashboard.financial.view'];
         $roles = [
             'superadmin' => $permissions,
-            'gerente' => array_merge(['dashboard.view','users.view','audit.view'], $customerAll, $cpView, $cpManage, $simView, $loanAppView, $loanAppApprove, $loanView, $loanDisburse, $payView, $payCreate, $payReverse, $delinqView, $cashView, $cashManage, $treasuryView, $collView, $collManage),
-            'analista' => array_merge(['dashboard.view'], $customerAll, $cpView, $simView, $loanAppView, $loanAppCreate, $loanAppEval, $loanView, $payView),
-            'cajero' => array_merge(['dashboard.view'], $loanView, ['loans.disburse'], $payView, $payCreate, $cashView, ['cash_sessions.open','cash_sessions.close','cash_counts.create'], ['collector_settlements.approve']),
+            'gerente' => array_merge(['dashboard.view','users.view','audit.view'], $customerAll, $cpView, $cpManage, $simView, $loanAppView, $loanAppApprove, $loanView, $loanDisburse, $payView, $payCreate, $payReverse, $delinqView, $cashView, $cashManage, $treasuryView, $collView, $collManage, $reportView),
+            'analista' => array_merge(['dashboard.view'], $customerAll, $cpView, $simView, $loanAppView, $loanAppCreate, $loanAppEval, $loanView, $payView, ['reports.view','reports.portfolio','reports.payments','reports.delinquency','dashboard.financial.view']),
+            'cajero' => array_merge(['dashboard.view'], $loanView, ['loans.disburse'], $payView, $payCreate, $cashView, ['cash_sessions.open','cash_sessions.close','cash_counts.create'], ['collector_settlements.approve'], ['reports.view','reports.treasury']),
             'cobrador' => array_merge(['dashboard.view'], ['collection_actions.view','collector_dashboard.view','collector_settlements.view'], ['collection_actions.create','collection_promises.manage','collector_payments.create','collector_settlements.create']),
-            'auditor' => ['dashboard.view', 'audit.view', 'customers.view', 'customers.history.view', 'credit_products.view', 'credit_products.versions.view', 'loan_simulations.view', 'loan_applications.view', 'loans.view', 'loans.schedule.view', 'loans.history.view', 'loan_payments.view', 'loan_payments.receipts.view', 'loan_balances.view', 'loan_delinquency.view', 'cash_boxes.view', 'cash_movements.view', 'treasury.view', 'collection_assignments.view', 'collection_actions.view', 'collector_dashboard.view', 'collector_settlements.view'],
+            'auditor' => ['dashboard.view', 'audit.view', 'customers.view', 'customers.history.view', 'credit_products.view', 'credit_products.versions.view', 'loan_simulations.view', 'loan_applications.view', 'loans.view', 'loans.schedule.view', 'loans.history.view', 'loan_payments.view', 'loan_payments.receipts.view', 'loan_balances.view', 'loan_delinquency.view', 'cash_boxes.view', 'cash_movements.view', 'treasury.view', 'collection_assignments.view', 'collection_actions.view', 'collector_dashboard.view', 'collector_settlements.view', 'reports.view', 'reports.portfolio', 'reports.payments', 'reports.delinquency', 'reports.disbursements', 'reports.treasury', 'reports.collectors', 'reports.audit', 'reports.export', 'dashboard.financial.view'],
         ];
 
         foreach ($roles as $roleName => $rolePermissions) {
