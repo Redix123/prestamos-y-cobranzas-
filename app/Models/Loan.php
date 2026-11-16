@@ -29,5 +29,6 @@ class Loan extends Model
     public function scheduleVersions(): HasMany { return $this->hasMany(LoanScheduleVersion::class); }
     public function activeSchedule(): HasOne { return $this->hasOne(LoanScheduleVersion::class)->where('status','active')->latestOfMany(); }
     public function disbursements(): HasMany { return $this->hasMany(LoanDisbursement::class); }
+    public function payments(): HasMany { return $this->hasMany(LoanPayment::class); }
     public function events(): HasMany { return $this->hasMany(LoanEvent::class); }
 }

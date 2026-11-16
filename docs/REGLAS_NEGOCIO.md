@@ -62,6 +62,14 @@
 - ✅ Respaldo y recuperación.
 - ✅ No almacenar credenciales en código ni documentación.
 
+## L. Pagos y morosidad (implementado)
+- ✅ Pagos normal, parcial, anticipo, cancelación total.
+- ✅ Reversiones auditadas.
+- ✅ Morosidad clasificada (tramos administrativos).
+- ✅ Idempotencia de operaciones.
+- ⚠️ Interés moratorio: pendiente de validación legal.
+- ⚠️ Imputación: pendiente de validación contractual.
+
 ## K. Flujo crediticio (implementado)
 - ✅ Estados de solicitud y transiciones.
 - ✅ Evaluación con capacidad estimada (decimales).

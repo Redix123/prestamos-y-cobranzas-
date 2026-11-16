@@ -100,7 +100,10 @@ Sistema web de préstamos y cobranzas para una empresa prestamista peruana. Moda
 ### Advertencia
 Los datos financieros son sensibles. No usar datos reales en desarrollo ni pruebas. No publicar credenciales.
 
-## Simulador de préstamos
+## Pagos y morosidad
+Rutas: /loan-payments, /delinquency. Comprobante interno DEMO.
+
+## Simulador de préstamos:
 Ruta: /loan-simulator (requiere permiso loan_simulations.view).
 Pruebas financieras: `C:\php84\php.exe artisan test`
 

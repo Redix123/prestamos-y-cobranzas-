@@ -49,6 +49,12 @@ class RoleAndPermissionSeeder extends Seeder
             'loans.disburse_confirm',
             'loans.schedule.view',
             'loans.history.view',
+            'loan_payments.view',
+            'loan_payments.create',
+            'loan_payments.reverse',
+            'loan_payments.receipts.view',
+            'loan_balances.view',
+            'loan_delinquency.view',
         ];
 
         foreach ($permissions as $permission) {
@@ -65,13 +71,17 @@ class RoleAndPermissionSeeder extends Seeder
         $loanAppApprove = ['loan_applications.approve','loan_applications.reject','loan_applications.cancel'];
         $loanView = ['loans.view','loans.schedule.view','loans.history.view'];
         $loanDisburse = ['loans.disburse','loans.disburse_confirm'];
+        $payView = ['loan_payments.view','loan_payments.receipts.view','loan_balances.view'];
+        $payCreate = ['loan_payments.create'];
+        $payReverse = ['loan_payments.reverse'];
+        $delinqView = ['loan_delinquency.view'];
         $roles = [
             'superadmin' => $permissions,
-            'gerente' => array_merge(['dashboard.view','users.view','audit.view'], $customerAll, $cpView, $cpManage, $simView, $loanAppView, $loanAppApprove, $loanView, $loanDisburse),
-            'analista' => array_merge(['dashboard.view'], $customerAll, $cpView, $simView, $loanAppView, $loanAppCreate, $loanAppEval, $loanView),
-            'cajero' => array_merge(['dashboard.view'], $loanView, ['loans.disburse']),
+            'gerente' => array_merge(['dashboard.view','users.view','audit.view'], $customerAll, $cpView, $cpManage, $simView, $loanAppView, $loanAppApprove, $loanView, $loanDisburse, $payView, $payCreate, $payReverse, $delinqView),
+            'analista' => array_merge(['dashboard.view'], $customerAll, $cpView, $simView, $loanAppView, $loanAppCreate, $loanAppEval, $loanView, $payView),
+            'cajero' => array_merge(['dashboard.view'], $loanView, ['loans.disburse'], $payView, $payCreate),
             'cobrador' => ['dashboard.view'],
-            'auditor' => ['dashboard.view', 'audit.view', 'customers.view', 'customers.history.view', 'credit_products.view', 'credit_products.versions.view', 'loan_simulations.view', 'loan_applications.view', 'loans.view', 'loans.schedule.view', 'loans.history.view'],
+            'auditor' => ['dashboard.view', 'audit.view', 'customers.view', 'customers.history.view', 'credit_products.view', 'credit_products.versions.view', 'loan_simulations.view', 'loan_applications.view', 'loans.view', 'loans.schedule.view', 'loans.history.view', 'loan_payments.view', 'loan_payments.receipts.view', 'loan_balances.view', 'loan_delinquency.view'],
         ];
 
         foreach ($roles as $roleName => $rolePermissions) {

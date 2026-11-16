@@ -85,6 +85,22 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/loans/{loan}', \App\Livewire\Loans\LoanShow::class)
         ->middleware('permission:loans.view')
         ->name('loans.show');
+
+    // Payments
+    Route::get('/loan-payments', \App\Livewire\LoanPayments\LoanPaymentList::class)
+        ->middleware('permission:loan_payments.view')
+        ->name('loan-payments.index');
+    Route::get('/loan-payments/create', \App\Livewire\LoanPayments\LoanPaymentForm::class)
+        ->middleware('permission:loan_payments.create')
+        ->name('loan-payments.create');
+    Route::get('/loan-payments/{payment}', \App\Livewire\LoanPayments\LoanPaymentShow::class)
+        ->middleware('permission:loan_payments.view')
+        ->name('loan-payments.show');
+
+    // Delinquency
+    Route::get('/delinquency', \App\Livewire\Delinquency\DelinquencyList::class)
+        ->middleware('permission:loan_delinquency.view')
+        ->name('delinquency.index');
 });
 
 // Logout is handled by Fortify (POST /logout, named 'logout').

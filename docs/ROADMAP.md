@@ -10,7 +10,7 @@
 | 3 | Productos crediticios y tasas | ✅ COMPLETADA |
 | 4 | Motor financiero y cronogramas | ✅ COMPLETADA |
 | 5 | Solicitudes, evaluaciones y desembolsos | ✅ COMPLETADA |
-| 6 | Pagos, amortización y morosidad | ⏳ NO INICIADA |
+| 6 | Pagos, amortización y morosidad | ✅ COMPLETADA |
 | 7 | Caja y tesorería | ⏳ NO INICIADA |
 | 8 | Cobradores y recuperación | ⏳ NO INICIADA |
 | 9 | Dashboard y reportes | ⏳ NO INICIADA |
@@ -59,11 +59,12 @@
 - **Criterios de aceptación:** Préstamo desembolsado con cronograma. (Cumplido en entorno DEMO)
 - **Implementado:** Migraciones (8 tablas). Modelos + 5 servicios. Livewire (list/form/show para aplicaciones y préstamos). Permisos (14). Rutas. Idempotencia y concurrencia. 123 pruebas passed. docs/FLUJO_CREDITICIO.md.
 
-## Fase 6 — Pagos, amortización y morosidad
+## Fase 6 — Pagos, amortización y morosidad ✅ COMPLETADA
 - **Objetivo:** Registro de pagos y control de morosidad.
 - **Dependencias:** Fase 5.
-- **Entregables:** Módulo pagos, morosidad.
-- **Criterios de aceptación:** Pagos distribuidos correctamente, mora calculada.
+- **Entregables:** Pagos (normal/parcial/anticipo/cancelación), reversiones, morosidad.
+- **Criterios de aceptación:** Pagos distribuidos correctamente, mora clasificada. (Cumplido)
+- **Implementado:** Migraciones (loan_payments, allocations, reversals). Servicios (LoanPaymentService, LoanBalanceService, PaymentReversalService). Livewire (list/form/show, delinquency). Permisos (7). Rutas. 141 pruebas passed. docs/PAGOS_Y_MOROSIDAD.md.
 
 ## Fase 7 — Caja y tesorería
 - **Objetivo:** Control de efectivo y rendiciones.

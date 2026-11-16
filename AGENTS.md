@@ -65,6 +65,8 @@ El modelo de IA tiene capacidad limitada. Evitar operaciones extensas, análisis
 - La precisión de centavos es obligatoria en cronogramas.
 - No modificar cuotas históricas persistidas.
 - Los desembolsos reales están deshabilitados por defecto.
+- Los pagos reales están limitados a entorno DEMO.
+- No revertir pagos sin permiso especial.
 - Preferir Livewire para UI interactiva.
 - Usar Tailwind CSS para estilos.
 - Documentar cambios en README.md sin eliminar información existente.
