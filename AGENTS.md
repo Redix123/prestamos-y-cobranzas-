@@ -63,6 +63,8 @@ El modelo de IA tiene capacidad limitada. Evitar operaciones extensas, análisis
 - No exponer datos personales en logs.
 - No modificar pruebas financieras para ocultar defectos.
 - La precisión de centavos es obligatoria en cronogramas.
+- No modificar cuotas históricas persistidas.
+- Los desembolsos reales están deshabilitados por defecto.
 - Preferir Livewire para UI interactiva.
 - Usar Tailwind CSS para estilos.
 - Documentar cambios en README.md sin eliminar información existente.

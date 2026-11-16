@@ -63,6 +63,28 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/loan-simulator', \App\Livewire\LoanSimulator\Simulator::class)
         ->middleware('permission:loan_simulations.view')
         ->name('loan-simulator.index');
+
+    // Loan applications
+    Route::get('/loan-applications', \App\Livewire\LoanApplications\LoanApplicationList::class)
+        ->middleware('permission:loan_applications.view')
+        ->name('loan-applications.index');
+    Route::get('/loan-applications/create', \App\Livewire\LoanApplications\LoanApplicationForm::class)
+        ->middleware('permission:loan_applications.create')
+        ->name('loan-applications.create');
+    Route::get('/loan-applications/{application}', \App\Livewire\LoanApplications\LoanApplicationShow::class)
+        ->middleware('permission:loan_applications.view')
+        ->name('loan-applications.show');
+    Route::get('/loan-applications/{application}/edit', \App\Livewire\LoanApplications\LoanApplicationForm::class)
+        ->middleware('permission:loan_applications.update')
+        ->name('loan-applications.edit');
+
+    // Loans
+    Route::get('/loans', \App\Livewire\Loans\LoanList::class)
+        ->middleware('permission:loans.view')
+        ->name('loans.index');
+    Route::get('/loans/{loan}', \App\Livewire\Loans\LoanShow::class)
+        ->middleware('permission:loans.view')
+        ->name('loans.show');
 });
 
 // Logout is handled by Fortify (POST /logout, named 'logout').

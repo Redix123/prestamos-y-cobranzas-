@@ -9,7 +9,7 @@
 | 2 | Clientes y expedientes | ✅ COMPLETADA |
 | 3 | Productos crediticios y tasas | ✅ COMPLETADA |
 | 4 | Motor financiero y cronogramas | ✅ COMPLETADA |
-| 5 | Solicitudes, evaluaciones y desembolsos | ⏳ NO INICIADA |
+| 5 | Solicitudes, evaluaciones y desembolsos | ✅ COMPLETADA |
 | 6 | Pagos, amortización y morosidad | ⏳ NO INICIADA |
 | 7 | Caja y tesorería | ⏳ NO INICIADA |
 | 8 | Cobradores y recuperación | ⏳ NO INICIADA |
@@ -52,11 +52,12 @@
 - **Criterios de aceptación:** Cronogramas correctos con pruebas unitarias. (Cumplido)
 - **Implementado:** Servicios Finance (InterestCalculator, PaymentCalendarGenerator, AmortizationScheduleGenerator, FinancialSimulationService). Livewire Simulator. Permiso loan_simulations.view. Ruta /loan-simulator. 109 pruebas passed. docs/MOTOR_FINANCIERO.md.
 
-## Fase 5 — Solicitudes, evaluaciones y desembolsos
+## Fase 5 — Solicitudes, evaluaciones y desembolsos ✅ COMPLETADA
 - **Objetivo:** Flujo de solicitud a desembolso.
 - **Dependencias:** Fase 2, 3, 4.
-- **Entregables:** Módulo solicitudes, evaluación, desembolso.
-- **Criterios de aceptación:** Préstamo desembolsado con cronograma.
+- **Entregables:** Solicitudes, evaluación, aprobación, formalización, desembolso DEMO.
+- **Criterios de aceptación:** Préstamo desembolsado con cronograma. (Cumplido en entorno DEMO)
+- **Implementado:** Migraciones (8 tablas). Modelos + 5 servicios. Livewire (list/form/show para aplicaciones y préstamos). Permisos (14). Rutas. Idempotencia y concurrencia. 123 pruebas passed. docs/FLUJO_CREDITICIO.md.
 
 ## Fase 6 — Pagos, amortización y morosidad
 - **Objetivo:** Registro de pagos y control de morosidad.

@@ -62,6 +62,15 @@
 - ✅ Respaldo y recuperación.
 - ✅ No almacenar credenciales en código ni documentación.
 
+## K. Flujo crediticio (implementado)
+- ✅ Estados de solicitud y transiciones.
+- ✅ Evaluación con capacidad estimada (decimales).
+- ✅ Aprobación/rechazo con motivo.
+- ✅ Separación solicitante/aprobador.
+- ✅ Formalización conserva versión contractual.
+- ✅ Desembolso DEMO con idempotencia y bloqueo.
+- ⚠️ Desembolsos reales: deshabilitados en producción.
+
 ## J. Motor financiero (implementado)
 - ✅ Interés sobre saldo insoluto.
 - ✅ TEA convertible por días reales (base 365).
