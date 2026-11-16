@@ -12,7 +12,7 @@
 | 5 | Solicitudes, evaluaciones y desembolsos | ✅ COMPLETADA |
 | 6 | Pagos, amortización y morosidad | ✅ COMPLETADA |
 | 7 | Caja y tesorería | ✅ COMPLETADA |
-| 8 | Cobradores y recuperación | ⏳ NO INICIADA |
+| 8 | Cobradores y recuperación | ✅ COMPLETADA |
 | 9 | Dashboard y reportes | ⏳ NO INICIADA |
 | 10 | Pruebas integrales, seguridad y despliegue | ⏳ NO INICIADA |
 
@@ -73,11 +73,12 @@
 - **Criterios de aceptación:** Rendiciones conciliadas. (Cumplido en DEMO)
 - **Implementado:** Migraciones (cash_boxes, cash_sessions, cash_movements, cash_counts). Servicios (CashBoxService, CashSessionService, CashMovementService, CashBalanceService). Livewire (cash boxes, session, treasury). Permisos (10). Rutas. 156 pruebas passed. docs/CAJA_TESORERIA.md.
 
-## Fase 8 — Cobradores y recuperación
+## Fase 8 — Cobradores y recuperación ✅ COMPLETADA
 - **Objetivo:** Gestión de cobradores y recuperación.
 - **Dependencias:** Fase 6, 7.
-- **Entregables:** Módulo cobradores.
-- **Criterios de aceptación:** Asignación y rendición funcionando.
+- **Entregables:** Asignaciones, panel móvil, gestiones, promesas, pagos en campo, custodia, rendiciones.
+- **Criterios de aceptación:** Asignación y rendición funcionando. (Cumplido en DEMO)
+- **Implementado:** Migraciones (6 tablas). Servicios (CollectionAssignmentService, CollectorCashService, CollectorSettlementService). Livewire (assignments, collector dashboard/portfolio/actions/settlements, settlement review). Permisos (10). Rutas. 175 pruebas passed. docs/GESTION_COBRADORES.md.
 
 ## Fase 9 — Dashboard y reportes
 - **Objetivo:** Indicadores y reportes gerenciales.

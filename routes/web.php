@@ -114,6 +114,28 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/treasury', \App\Livewire\Treasury\TreasuryList::class)
         ->middleware('permission:treasury.view')
         ->name('treasury.index');
+
+    // Collections (admin)
+    Route::get('/collection-assignments', \App\Livewire\Collections\CollectionAssignmentList::class)
+        ->middleware('permission:collection_assignments.view')
+        ->name('collection-assignments.index');
+    Route::get('/collector-settlements', \App\Livewire\Collections\CollectorSettlementReview::class)
+        ->middleware('permission:collector_settlements.approve')
+        ->name('collector-settlements.index');
+
+    // Collector (mobile)
+    Route::get('/collector', \App\Livewire\Collector\CollectorDashboard::class)
+        ->middleware('permission:collector_dashboard.view')
+        ->name('collector.dashboard');
+    Route::get('/collector/portfolio', \App\Livewire\Collector\CollectorPortfolio::class)
+        ->middleware('permission:collector_dashboard.view')
+        ->name('collector.portfolio');
+    Route::get('/collector/actions', \App\Livewire\Collector\CollectorActions::class)
+        ->middleware('permission:collection_actions.create')
+        ->name('collector.actions');
+    Route::get('/collector/settlements', \App\Livewire\Collector\CollectorSettlements::class)
+        ->middleware('permission:collector_settlements.create')
+        ->name('collector.settlements');
 });
 
 // Logout is handled by Fortify (POST /logout, named 'logout').

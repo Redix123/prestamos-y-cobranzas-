@@ -39,6 +39,15 @@
                 @can('treasury.view')
                     <a href="{{ route('treasury.index') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-800 {{ request()->routeIs('treasury.*') ? 'bg-slate-800' : '' }}">Tesorería</a>
                 @endcan
+                @can('collection_assignments.view')
+                    <a href="{{ route('collection-assignments.index') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-800 {{ request()->routeIs('collection-assignments.*') ? 'bg-slate-800' : '' }}">Asignaciones</a>
+                @endcan
+                @can('collector_settlements.approve')
+                    <a href="{{ route('collector-settlements.index') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-800 {{ request()->routeIs('collector-settlements.*') ? 'bg-slate-800' : '' }}">Rendiciones</a>
+                @endcan
+                @can('collector_dashboard.view')
+                    <a href="{{ route('collector.dashboard') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-800 {{ request()->routeIs('collector.*') ? 'bg-slate-800' : '' }}">Panel cobrador</a>
+                @endcan
                 <span class="block px-3 py-2 text-slate-500">Cronogramas <span class="text-xs">(Próximamente)</span></span>
                 <span class="block px-3 py-2 text-slate-500">Cobranzas <span class="text-xs">(Próximamente)</span></span>
                 <span class="block px-3 py-2 text-slate-500">Caja y tesorería <span class="text-xs">(Próximamente)</span></span>

@@ -100,7 +100,10 @@ Sistema web de préstamos y cobranzas para una empresa prestamista peruana. Moda
 ### Advertencia
 Los datos financieros son sensibles. No usar datos reales en desarrollo ni pruebas. No publicar credenciales.
 
-## Caja y tesorería
+## Cobradores y recuperación
+Rutas: /collector, /collection-assignments. Panel móvil.
+
+## Caja y tesorería:
 Rutas: /cash-boxes, /treasury. Entorno DEMO.
 
 ## Pagos y morosidad:

@@ -62,6 +62,15 @@
 - ✅ Respaldo y recuperación.
 - ✅ No almacenar credenciales en código ni documentación.
 
+## N. Cobradores y recuperación (implementado)
+- ✅ Asignación de cartera por gerente.
+- ✅ Cobrador solo ve su cartera.
+- ✅ Gestiones y promesas (promesa no es pago).
+- ✅ Pagos en campo reutilizan motor de pagos.
+- ✅ Custodia de efectivo con saldo exacto.
+- ✅ Rendiciones con aceptación/rechazo.
+- ⚠️ Reversiones complejas: bloqueadas si hay dependencias.
+
 ## M. Caja y tesorería (implementado)
 - ✅ Una sesión abierta por caja.
 - ✅ Saldo inicial separado de movimientos.
