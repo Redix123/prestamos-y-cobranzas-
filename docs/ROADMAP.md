@@ -8,7 +8,7 @@
 | 1 | Base de datos, autenticación, roles y estructura administrativa | ✅ COMPLETADA |
 | 2 | Clientes y expedientes | ✅ COMPLETADA |
 | 3 | Productos crediticios y tasas | ✅ COMPLETADA |
-| 4 | Motor financiero y cronogramas | ⏳ NO INICIADA |
+| 4 | Motor financiero y cronogramas | ✅ COMPLETADA |
 | 5 | Solicitudes, evaluaciones y desembolsos | ⏳ NO INICIADA |
 | 6 | Pagos, amortización y morosidad | ⏳ NO INICIADA |
 | 7 | Caja y tesorería | ⏳ NO INICIADA |
@@ -45,11 +45,12 @@
 - **Criterios de aceptación:** Creación de productos con tasas y plazos. (Cumplido)
 - **Implementado:** Migraciones (credit_products, credit_product_versions). Modelos + CreditProductService. Livewire (list/form/show/version-form). Permisos (7 nuevos). Rutas REST. Versionado con publicación y creación de nueva versión. Pruebas (73 passed).
 
-## Fase 4 — Motor financiero y cronogramas
+## Fase 4 — Motor financiero y cronogramas ✅ COMPLETADA
 - **Objetivo:** Cálculo de interés, amortización y generación de cronogramas.
 - **Dependencias:** Fase 3.
-- **Entregables:** Motor de cálculo, cronogramas diario/semanal/mensual.
-- **Criterios de aceptación:** Cronogramas correctos con pruebas unitarias.
+- **Entregables:** Motor de cálculo, cronogramas diario/semanal/mensual, simulador.
+- **Criterios de aceptación:** Cronogramas correctos con pruebas unitarias. (Cumplido)
+- **Implementado:** Servicios Finance (InterestCalculator, PaymentCalendarGenerator, AmortizationScheduleGenerator, FinancialSimulationService). Livewire Simulator. Permiso loan_simulations.view. Ruta /loan-simulator. 109 pruebas passed. docs/MOTOR_FINANCIERO.md.
 
 ## Fase 5 — Solicitudes, evaluaciones y desembolsos
 - **Objetivo:** Flujo de solicitud a desembolso.

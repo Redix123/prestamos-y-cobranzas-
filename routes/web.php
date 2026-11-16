@@ -59,6 +59,10 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/credit-products/{product}/versions/{version}/edit', \App\Livewire\CreditProducts\CreditProductVersionForm::class)
         ->middleware('permission:credit_products.update')
         ->name('credit-products.versions.edit');
+
+    Route::get('/loan-simulator', \App\Livewire\LoanSimulator\Simulator::class)
+        ->middleware('permission:loan_simulations.view')
+        ->name('loan-simulator.index');
 });
 
 // Logout is handled by Fortify (POST /logout, named 'logout').

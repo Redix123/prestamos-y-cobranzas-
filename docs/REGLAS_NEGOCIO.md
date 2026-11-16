@@ -62,6 +62,16 @@
 - ✅ Respaldo y recuperación.
 - ✅ No almacenar credenciales en código ni documentación.
 
+## J. Motor financiero (implementado)
+- ✅ Interés sobre saldo insoluto.
+- ✅ TEA convertible por días reales (base 365).
+- ✅ Amortización francesa y capital constante.
+- ✅ Redondeo a 2 decimales, ajuste en última cuota.
+- ✅ Calendarios diario/semanal/mensual.
+- ✅ Simulación referencial (no contrato).
+- ⚠️ Feriados: pendiente.
+- ⚠️ Validación legal de tasas: pendiente.
+
 ## I. Productos crediticios (implementado)
 - ✅ Frecuencias: diaria, semanal, mensual.
 - ✅ Métodos: francés, capital constante.

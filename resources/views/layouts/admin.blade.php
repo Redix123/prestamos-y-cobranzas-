@@ -18,6 +18,9 @@
                 @can('credit_products.view')
                     <a href="{{ route('credit-products.index') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-800 {{ request()->routeIs('credit-products.*') ? 'bg-slate-800' : '' }}">Productos crediticios</a>
                 @endcan
+                @can('loan_simulations.view')
+                    <a href="{{ route('loan-simulator.index') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-800 {{ request()->routeIs('loan-simulator.*') ? 'bg-slate-800' : '' }}">Simulador</a>
+                @endcan
                 <span class="block px-3 py-2 text-slate-500">Préstamos <span class="text-xs">(Próximamente)</span></span>
                 <span class="block px-3 py-2 text-slate-500">Cronogramas <span class="text-xs">(Próximamente)</span></span>
                 <span class="block px-3 py-2 text-slate-500">Cobranzas <span class="text-xs">(Próximamente)</span></span>
