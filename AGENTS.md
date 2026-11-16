@@ -55,6 +55,9 @@ El modelo de IA tiene capacidad limitada. Evitar operaciones extensas, análisis
 
 ## Convenciones
 - Mantener cambios pequeños y enfocados en la fase actual.
+- Usar Fortify para autenticación y Spatie Permission para RBAC.
+- El superadmin se crea solo mediante `php artisan app:make-superadmin`.
+- El registro público está deshabilitado.
 - Preferir Livewire para UI interactiva.
 - Usar Tailwind CSS para estilos.
 - Documentar cambios en README.md sin eliminar información existente.

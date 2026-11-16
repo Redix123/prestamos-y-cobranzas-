@@ -100,6 +100,40 @@ Sistema web de préstamos y cobranzas para una empresa prestamista peruana. Moda
 ### Advertencia
 Los datos financieros son sensibles. No usar datos reales en desarrollo ni pruebas. No publicar credenciales.
 
+## Ejecución de la Fase 1
+
+### Instalar dependencias
+```
+composer install
+npm install
+```
+
+### Compilar frontend
+```
+npm run build
+```
+
+### Migrar base de datos (desarrollo)
+```
+php artisan migrate
+php artisan db:seed --class=RoleAndPermissionSeeder
+```
+
+### Crear superadministrador
+```
+php artisan app:make-superadmin
+```
+(Solicita nombre, correo y contraseña de forma interactiva.)
+
+### Iniciar sesión
+- URL local: http://localhost:8000/login (con `php artisan serve`)
+- Redirige al dashboard tras autenticarse.
+
+### Ejecutar pruebas
+```
+php artisan test
+```
+
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

@@ -5,7 +5,7 @@
 | Fase | Nombre | Estado |
 |---|---|---|
 | 0 | Preparación de Laravel y Git | ✅ COMPLETADA |
-| 1 | Base de datos, autenticación, roles y estructura administrativa | ⏳ NO INICIADA |
+| 1 | Base de datos, autenticación, roles y estructura administrativa | ✅ COMPLETADA |
 | 2 | Clientes y expedientes | ⏳ NO INICIADA |
 | 3 | Productos crediticios y tasas | ⏳ NO INICIADA |
 | 4 | Motor financiero y cronogramas | ⏳ NO INICIADA |
@@ -28,6 +28,8 @@
 - **Dependencias:** Fase 0.
 - **Entregables:** Conexión DB, login, roles/permisos, estructura modular.
 - **Criterios de aceptación:** Login funcional, migraciones base ejecutadas en DB del proyecto.
+- **Avance verificado:** Conexión a MariaDB 11.8.9 confirmada (dev: prestamos_cobranzas_dev, test: prestamos_cobranzas_test, puerto 3308). phpunit.xml ajustado para usar .env.testing.
+- **Implementado:** Livewire 4.4, Fortify 1.42, Spatie Permission 6.25.0. Migraciones (users, cache, jobs, two-factor, passkeys, permission tables). Roles (superadmin, gerente, analista, cajero, cobrador, auditor) y permisos iniciales. Comando `app:make-superadmin`. Login, dashboard, layout admin, rutas protegidas. Pruebas de autenticación y permisos (13 passed).
 
 ## Fase 2 — Clientes y expedientes
 - **Objetivo:** CRUD de clientes y expedientes documentales.
@@ -86,7 +88,7 @@
 ---
 
 ## Decisiones pendientes
-1. Nombre final de las bases de datos (dev/test).
+1. ~~Nombre final de las bases de datos (dev/test).~~ Resuelto: prestamos_cobranzas_dev / prestamos_cobranzas_test.
 2. Motor de cálculo de interés (fórmula exacta).
 3. Política de feriados y fines de semana.
 4. Tasa de interés moratorio legal.
