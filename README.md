@@ -79,6 +79,27 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 - No ejecutar migraciones sobre bases existentes sin autorizacion.
 - MariaDB del entorno XAMPP escucha en el puerto 3306 (verificar servicio activo).
 
+## Préstamos y Cobranzas
+
+Sistema web de préstamos y cobranzas para una empresa prestamista peruana. Modalidades de pago: diario, semanal y mensual.
+
+### Stack tecnológico
+- **Confirmado:** PHP 8.2.12, Laravel 12.72.0, Composer 2.10.2, Node.js 24.14.1, npm 11.11.0, Git.
+- **Planificado:** Livewire, Tailwind CSS, PWA (fase posterior), MariaDB 11.8.9 (independiente, puerto 3308).
+
+### Estado actual del desarrollo
+- Fase 0 completada: Laravel inicializado, Git configurado, documentación base creada.
+- Fases 1–10: NO INICIADAS.
+
+### Estructura de documentación
+- `docs/ALCANCE_FUNCIONAL.md` — alcance y módulos.
+- `docs/REGLAS_NEGOCIO.md` — reglas funcionales propuestas.
+- `docs/ROADMAP.md` — fases de desarrollo.
+- `AGENTS.md` — instrucciones para agentes de IA.
+
+### Advertencia
+Los datos financieros son sensibles. No usar datos reales en desarrollo ni pruebas. No publicar credenciales.
+
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

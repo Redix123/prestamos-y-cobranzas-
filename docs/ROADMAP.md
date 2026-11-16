@@ -1,0 +1,94 @@
+# Roadmap — Préstamos y Cobranzas
+
+## Estado de fases
+
+| Fase | Nombre | Estado |
+|---|---|---|
+| 0 | Preparación de Laravel y Git | ✅ COMPLETADA |
+| 1 | Base de datos, autenticación, roles y estructura administrativa | ⏳ NO INICIADA |
+| 2 | Clientes y expedientes | ⏳ NO INICIADA |
+| 3 | Productos crediticios y tasas | ⏳ NO INICIADA |
+| 4 | Motor financiero y cronogramas | ⏳ NO INICIADA |
+| 5 | Solicitudes, evaluaciones y desembolsos | ⏳ NO INICIADA |
+| 6 | Pagos, amortización y morosidad | ⏳ NO INICIADA |
+| 7 | Caja y tesorería | ⏳ NO INICIADA |
+| 8 | Cobradores y recuperación | ⏳ NO INICIADA |
+| 9 | Dashboard y reportes | ⏳ NO INICIADA |
+| 10 | Pruebas integrales, seguridad y despliegue | ⏳ NO INICIADA |
+
+---
+
+## Fase 0 — Preparación de Laravel y Git ✅ COMPLETADA
+- **Objetivo:** Inicializar proyecto Laravel, Git y documentación base.
+- **Entregables:** Laravel 12, Git, README, AGENTS, docs/.
+- **Criterios de aceptación:** Laravel arranca (HTTP 200), Git inicializado, documentación creada.
+
+## Fase 1 — Base de datos, autenticación, roles y estructura administrativa
+- **Objetivo:** Configurar conexión MariaDB, autenticación y RBAC.
+- **Dependencias:** Fase 0.
+- **Entregables:** Conexión DB, login, roles/permisos, estructura modular.
+- **Criterios de aceptación:** Login funcional, migraciones base ejecutadas en DB del proyecto.
+
+## Fase 2 — Clientes y expedientes
+- **Objetivo:** CRUD de clientes y expedientes documentales.
+- **Dependencias:** Fase 1.
+- **Entregables:** Módulo clientes, expedientes.
+- **Criterios de aceptación:** Registro y consulta de clientes con expediente.
+
+## Fase 3 — Productos crediticios y tasas
+- **Objetivo:** Definición de productos y condiciones versionadas.
+- **Dependencias:** Fase 1.
+- **Entregables:** Módulo productos.
+- **Criterios de aceptación:** Creación de productos con tasas y plazos.
+
+## Fase 4 — Motor financiero y cronogramas
+- **Objetivo:** Cálculo de interés, amortización y generación de cronogramas.
+- **Dependencias:** Fase 3.
+- **Entregables:** Motor de cálculo, cronogramas diario/semanal/mensual.
+- **Criterios de aceptación:** Cronogramas correctos con pruebas unitarias.
+
+## Fase 5 — Solicitudes, evaluaciones y desembolsos
+- **Objetivo:** Flujo de solicitud a desembolso.
+- **Dependencias:** Fase 2, 3, 4.
+- **Entregables:** Módulo solicitudes, evaluación, desembolso.
+- **Criterios de aceptación:** Préstamo desembolsado con cronograma.
+
+## Fase 6 — Pagos, amortización y morosidad
+- **Objetivo:** Registro de pagos y control de morosidad.
+- **Dependencias:** Fase 5.
+- **Entregables:** Módulo pagos, morosidad.
+- **Criterios de aceptación:** Pagos distribuidos correctamente, mora calculada.
+
+## Fase 7 — Caja y tesorería
+- **Objetivo:** Control de efectivo y rendiciones.
+- **Dependencias:** Fase 6.
+- **Entregables:** Módulo caja.
+- **Criterios de aceptación:** Rendiciones conciliadas.
+
+## Fase 8 — Cobradores y recuperación
+- **Objetivo:** Gestión de cobradores y recuperación.
+- **Dependencias:** Fase 6, 7.
+- **Entregables:** Módulo cobradores.
+- **Criterios de aceptación:** Asignación y rendición funcionando.
+
+## Fase 9 — Dashboard y reportes
+- **Objetivo:** Indicadores y reportes gerenciales.
+- **Dependencias:** Fase 6, 7, 8.
+- **Entregables:** Dashboard, reportes.
+- **Criterios de aceptación:** Reportes exportables y correctos.
+
+## Fase 10 — Pruebas integrales, seguridad y despliegue
+- **Objetivo:** Hardening, pruebas y puesta en producción.
+- **Dependencias:** Todas las anteriores.
+- **Entregables:** Suite de pruebas, despliegue.
+- **Criterios de aceptación:** Sistema estable en producción.
+
+---
+
+## Decisiones pendientes
+1. Nombre final de las bases de datos (dev/test).
+2. Motor de cálculo de interés (fórmula exacta).
+3. Política de feriados y fines de semana.
+4. Tasa de interés moratorio legal.
+5. Estructura modular (carpetas) a adoptar.
+6. Instalación de Livewire y Tailwind (fase a definir).

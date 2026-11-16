@@ -1,0 +1,70 @@
+# Reglas de Negocio — Préstamos y Cobranzas
+
+> **Leyenda:**  
+> ✅ Aprobada | ⚠️ Propuesta pendiente de validación | 📋 PENDIENTE DE VALIDACIÓN LEGAL
+
+## A. Préstamos
+- ✅ Modalidades: diaria, semanal, mensual.
+- ✅ Monto y plazo configurables por producto.
+- ✅ Productos con condiciones versionadas.
+- ✅ Aprobación requerida antes del desembolso.
+- ✅ Contrato y cronograma identificables y versionados.
+- ✅ Estado contractual separado del estado de morosidad.
+
+## B. Intereses
+- ✅ Método principal: interés sobre saldo insoluto.
+- ✅ Tasas efectivas anuales como referencia (conversión según días reales).
+- ✅ Métodos de amortización configurables.
+- ✅ Precisión decimal para cálculos (alta precisión interna).
+- ✅ Redondeo monetario controlado (2 decimales en presentación).
+- ⚠️ Validación de límites legales aplicables — 📋 PENDIENTE DE VALIDACIÓN LEGAL.
+- ✅ No capitalizar intereses automáticamente.
+- ⚠️ No implementar interés fijo sobre capital original sin evaluación previa.
+
+## C. Cronogramas
+- ✅ Fechas de vencimiento por modalidad.
+- ✅ Calendarios configurables.
+- ⚠️ Tratamiento de feriados — 📋 PENDIENTE DE VALIDACIÓN (política de la empresa).
+- ✅ Versionado de reprogramaciones.
+- ✅ Conservación del cronograma original (inmutable).
+
+## D. Pagos
+- ✅ Pago completo, parcial, anticipado y cancelación total.
+- ✅ Distribución por conceptos (capital, interés, mora, comisiones).
+- ✅ Recibos correlativos con identificadores únicos.
+- ✅ Reversiones solo mediante mecanismo auditable.
+- ✅ Protección contra pagos duplicados (idempotencia).
+- ✅ Prohibición de eliminación física de pagos financieros.
+
+## E. Morosidad
+- ✅ Días de atraso calculados sobre fecha de vencimiento.
+- ⚠️ Interés moratorio sujeto a reglas legales — 📋 PENDIENTE DE VALIDACIÓN LEGAL.
+- ✅ Cuotas vencidas identificables.
+- ✅ Clasificación de cartera (vigente, vencida, judicial, etc.).
+- ✅ Promesas de pago registradas.
+- ✅ Registro de gestiones de recuperación.
+- ⚠️ Restricciones legales de cobranza — 📋 PENDIENTE DE VALIDACIÓN LEGAL.
+
+## F. Cobradores
+- ✅ Asignación de cartera por administrador.
+- ✅ Acceso restringido a clientes asignados.
+- ✅ Registro de pagos y visitas.
+- ✅ Compromisos de pago.
+- ✅ Rendición de efectivo.
+- ✅ Control de diferencias de caja.
+
+## G. Seguridad
+- ✅ Roles y permisos (RBAC).
+- ✅ Auditoría de operaciones críticas.
+- ✅ Protección de información personal (ley de protección de datos).
+- ✅ Registro de responsables en operaciones.
+- ✅ Separación entre desarrollo y pruebas.
+- ✅ Respaldo y recuperación.
+- ✅ No almacenar credenciales en código ni documentación.
+
+## Decisiones pendientes de validación
+1. Tasa de interés moratorio máxima permitida en Perú.
+2. Tratamiento de feriados y fines de semana en cronogramas.
+3. Límites de comisiones y seguros.
+4. Obligaciones de reporte a entidades regulatorias.
+5. Plazos legales para cobranza extrajudicial.
