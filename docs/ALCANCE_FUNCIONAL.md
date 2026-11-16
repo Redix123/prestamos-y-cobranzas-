@@ -169,6 +169,7 @@ Empresa prestamista peruana con operaciones de crédito a personas naturales y/o
 ## Estado de implementación
 - Fase 1: ✅ Autenticación, roles, layout admin.
 - Fase 2: ✅ Clientes y expedientes (CRUD, documentos privados, auditoría, búsqueda/paginación).
+- Fase 3: ✅ Productos crediticios (CRUD, versionado de condiciones, publicación interna, calendarios).
 
 ## 15. Fuera del alcance inicial
 - SaaS multiempresa.

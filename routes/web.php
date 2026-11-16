@@ -39,6 +39,26 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/customers/{customer}/documents/{document}/download', [\App\Http\Controllers\CustomerDocumentController::class, 'download'])
         ->middleware('permission:customers.documents.view')
         ->name('customers.documents.download');
+
+    // Credit products
+    Route::get('/credit-products', \App\Livewire\CreditProducts\CreditProductList::class)
+        ->middleware('permission:credit_products.view')
+        ->name('credit-products.index');
+    Route::get('/credit-products/create', \App\Livewire\CreditProducts\CreditProductForm::class)
+        ->middleware('permission:credit_products.create')
+        ->name('credit-products.create');
+    Route::get('/credit-products/{product}', \App\Livewire\CreditProducts\CreditProductShow::class)
+        ->middleware('permission:credit_products.view')
+        ->name('credit-products.show');
+    Route::get('/credit-products/{product}/edit', \App\Livewire\CreditProducts\CreditProductForm::class)
+        ->middleware('permission:credit_products.update')
+        ->name('credit-products.edit');
+    Route::get('/credit-products/{product}/versions/create', \App\Livewire\CreditProducts\CreditProductVersionForm::class)
+        ->middleware('permission:credit_products.create')
+        ->name('credit-products.versions.create');
+    Route::get('/credit-products/{product}/versions/{version}/edit', \App\Livewire\CreditProducts\CreditProductVersionForm::class)
+        ->middleware('permission:credit_products.update')
+        ->name('credit-products.versions.edit');
 });
 
 // Logout is handled by Fortify (POST /logout, named 'logout').

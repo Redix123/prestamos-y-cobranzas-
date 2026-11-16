@@ -62,6 +62,18 @@
 - ✅ Respaldo y recuperación.
 - ✅ No almacenar credenciales en código ni documentación.
 
+## I. Productos crediticios (implementado)
+- ✅ Frecuencias: diaria, semanal, mensual.
+- ✅ Métodos: francés, capital constante.
+- ✅ TEA configurable por versión (decimal).
+- ✅ Montos y cuotas con min/max validados.
+- ✅ Calendario configurable (días ISO, día semanal, día mensual).
+- ✅ Versionado inmutable de condiciones publicadas.
+- ✅ Solo una versión publicada vigente por producto.
+- ✅ Estados: borrador, activo, inactivo.
+- ⚠️ Feriados y traslado de vencimientos: pendiente.
+- ⚠️ Validación legal de tasas: pendiente.
+
 ## H. Clientes y expedientes (implementado)
 - ✅ Persona natural o jurídica.
 - ✅ DNI 8 dígitos, RUC 11 dígitos con dígito verificador.

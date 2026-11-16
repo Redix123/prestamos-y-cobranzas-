@@ -7,7 +7,7 @@
 | 0 | Preparación de Laravel y Git | ✅ COMPLETADA |
 | 1 | Base de datos, autenticación, roles y estructura administrativa | ✅ COMPLETADA |
 | 2 | Clientes y expedientes | ✅ COMPLETADA |
-| 3 | Productos crediticios y tasas | ⏳ NO INICIADA |
+| 3 | Productos crediticios y tasas | ✅ COMPLETADA |
 | 4 | Motor financiero y cronogramas | ⏳ NO INICIADA |
 | 5 | Solicitudes, evaluaciones y desembolsos | ⏳ NO INICIADA |
 | 6 | Pagos, amortización y morosidad | ⏳ NO INICIADA |
@@ -38,11 +38,12 @@
 - **Criterios de aceptación:** Registro y consulta de clientes con expediente. (Cumplido)
 - **Implementado:** Migraciones (customers, addresses, documents, events). Modelos + CustomerService. Livewire (list/form/show). Permisos (8 nuevos). Rutas REST. Documentos privados con descarga autenticada. Pruebas (41 passed).
 
-## Fase 3 — Productos crediticios y tasas
+## Fase 3 — Productos crediticios y tasas ✅ COMPLETADA
 - **Objetivo:** Definición de productos y condiciones versionadas.
 - **Dependencias:** Fase 1.
-- **Entregables:** Módulo productos.
-- **Criterios de aceptación:** Creación de productos con tasas y plazos.
+- **Entregables:** Módulo productos, versionado de condiciones, publicación interna.
+- **Criterios de aceptación:** Creación de productos con tasas y plazos. (Cumplido)
+- **Implementado:** Migraciones (credit_products, credit_product_versions). Modelos + CreditProductService. Livewire (list/form/show/version-form). Permisos (7 nuevos). Rutas REST. Versionado con publicación y creación de nueva versión. Pruebas (73 passed).
 
 ## Fase 4 — Motor financiero y cronogramas
 - **Objetivo:** Cálculo de interés, amortización y generación de cronogramas.

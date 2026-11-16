@@ -142,7 +142,7 @@ class CustomerForm extends Component
             session()->flash('success', 'Cliente registrado correctamente.');
         }
 
-        return redirect()->route('customers.index');
+        $this->redirectRoute('customers.index');
     }
 
     public function render()
