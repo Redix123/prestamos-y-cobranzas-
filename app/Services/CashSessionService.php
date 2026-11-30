@@ -39,6 +39,9 @@ class CashSessionService
 
             $expected = app(CashBalanceService::class)->expected($locked);
             $diff = bcsub($countedAmount, $expected, 2);
+            if (bccomp($diff, '0', 2) !== 0 && empty(trim((string) $notes))) {
+                throw new \InvalidArgumentException('Las observaciones son obligatorias cuando existe diferencia de arqueo.');
+            }
 
             $locked->update([
                 'status' => 'closed',

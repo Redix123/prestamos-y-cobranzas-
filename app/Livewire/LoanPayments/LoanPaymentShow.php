@@ -19,6 +19,7 @@ class LoanPaymentShow extends Component
 
     public function reverse(PaymentReversalService $service): void
     {
+        abort_unless(Auth::user()?->can('loan_payments.reverse'), 403);
         $this->validate(['reverse_reason' => 'required|string']);
         $service->reverse($this->payment, $this->reverse_reason, Auth::id(), Auth::id());
         $this->payment->refresh();

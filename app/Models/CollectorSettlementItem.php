@@ -11,6 +11,6 @@ class CollectorSettlementItem extends Model
 
     protected $casts = ['amount' => 'decimal:2'];
 
-    public function settlement(): BelongsTo { return $this->belongsTo(CollectorSettlement::class); }
+    public function settlement(): BelongsTo { return $this->belongsTo(CollectorSettlement::class, 'collector_settlement_id'); }
     public function movement(): BelongsTo { return $this->belongsTo(CollectorCashMovement::class, 'collector_cash_movement_id'); }
 }

@@ -34,6 +34,7 @@ class LoanShow extends Component
 
     public function recalculate(LoanOriginationService $service): void
     {
+        abort_unless(Auth::user()?->can('loans.disburse'), 403);
         $service->recalculate($this->loan, now()->toDateString(), Auth::id());
         $this->loan->refresh()->load(['activeSchedule.installments', 'events.actor']);
         session()->flash('success', 'Cronograma recalculado.');
@@ -41,6 +42,7 @@ class LoanShow extends Component
 
     public function prepareDisbursement(LoanDisbursementService $service): void
     {
+        abort_unless(Auth::user()?->can('loans.disburse'), 403);
         $this->validate([
             'disb_method' => 'required|string',
             'disb_amount' => 'required|numeric|min:0.01',
@@ -64,8 +66,10 @@ class LoanShow extends Component
 
     public function confirmDisbursement(LoanDisbursementService $service): void
     {
+        abort_unless(Auth::user()?->can('loans.disburse_confirm'), 403);
         abort_unless($this->selectedDisbursement, 422);
         $disb = LoanDisbursement::findOrFail($this->selectedDisbursement);
+        abort_unless($disb->loan_id === $this->loan->id, 403);
         $service->confirm($disb, Auth::id(), true, $this->cash_session_id);
         $this->loan->refresh()->load(['disbursements', 'events.actor']);
         session()->flash('success', 'Desembolso confirmado (DEMO).');

@@ -25,6 +25,7 @@ class CollectorActions extends Component
 
     public function save(): void
     {
+        abort_unless(Auth::user()?->can('collection_actions.create'), 403);
         $this->validate([
             'loan_id' => 'required|exists:loans,id',
             'action_type' => 'required|in:visit,contact,no_contact,payment_commitment,other',

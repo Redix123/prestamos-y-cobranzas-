@@ -35,11 +35,6 @@ class CollectorCashService
                 $total = bcsub($total, (string) $m->amount, 2);
             }
         }
-        // subtract settled amounts
-        $settled = '0.00';
-        foreach (\App\Models\CollectorSettlement::where('collector_id', $collectorId)->where('status', 'accepted')->get() as $s) {
-            $settled = bcadd($settled, (string) $s->delivered_amount, 2);
-        }
-        return bcsub($total, $settled, 2);
+        return $total;
     }
 }

@@ -12,8 +12,11 @@ class LoanPaymentService
 {
     public function __construct(private LoanBalanceService $balance) {}
 
-    public function pay(Loan $loan, array $data, int $actorId): LoanPayment
+    public function pay(Loan $loan, array $data, int $actorId, bool $allowInProduction = false): LoanPayment
     {
+        if (app()->environment('production') && !$allowInProduction && empty($data['allow_in_production'])) {
+            throw new \RuntimeException('Pagos deshabilitados en producción.');
+        }
         abort_if($loan->status !== 'active', 422, 'El crédito no está activo.');
 
         // idempotency
@@ -139,6 +142,10 @@ class LoanPaymentService
                         'operation_uuid' => $payment->operation_uuid,
                     ], $actorId);
                 }
+            }
+
+            if (bccomp($this->balance->totalPending($lockedLoan->fresh()), '0', 2) === 0) {
+                $lockedLoan->update(['status' => 'closed']);
             }
 
             return $payment->fresh();

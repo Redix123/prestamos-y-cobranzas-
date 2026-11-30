@@ -23,6 +23,8 @@ class LoanApplicationService
     public function create(array $data, int $actorId): LoanApplication
     {
         return DB::transaction(function () use ($data, $actorId) {
+            $customer = Customer::findOrFail($data['customer_id']);
+            abort_if($customer->status !== 'active', 422, 'El cliente no está activo.');
             $version = CreditProductVersion::findOrFail($data['credit_product_version_id']);
             abort_if($version->status !== 'published', 422, 'La versión no está publicada.');
             $product = $version->product;

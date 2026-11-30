@@ -21,7 +21,12 @@ class CashSessionShow extends Component
 
     public function close(CashSessionService $service): void
     {
-        $this->validate(['counted_amount' => 'required|numeric|min:0', 'notes' => 'required_if:difference,!=,0']);
+        abort_unless(Auth::user()?->can('cash_sessions.close'), 403);
+        $this->validate(['counted_amount' => 'required|numeric|min:0']);
+        if (bccomp((string) $this->counted_amount, $this->expected, 2) !== 0 && empty(trim($this->notes))) {
+            $this->addError('notes', 'Las observaciones son obligatorias cuando existe diferencia de arqueo.');
+            return;
+        }
         $service->close($this->session, $this->counted_amount, $this->notes ?: null, Auth::id());
         $this->session->refresh()->load(['box', 'movements.recorder', 'counts']);
         session()->flash('success', 'Sesión cerrada.');

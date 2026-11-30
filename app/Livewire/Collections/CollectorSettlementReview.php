@@ -14,6 +14,7 @@ class CollectorSettlementReview extends Component
 
     public function accept(int $id, CollectorSettlementService $service): void
     {
+        abort_unless(Auth::user()?->can('collector_settlements.approve'), 403);
         $s = CollectorSettlement::findOrFail($id);
         $service->accept($s, Auth::id(), $this->cash_session_id);
         session()->flash('success', 'Rendición aceptada.');
@@ -21,6 +22,7 @@ class CollectorSettlementReview extends Component
 
     public function reject(int $id, CollectorSettlementService $service): void
     {
+        abort_unless(Auth::user()?->can('collector_settlements.approve'), 403);
         $s = CollectorSettlement::findOrFail($id);
         $service->reject($s, Auth::id(), 'Rechazada por revisión');
         session()->flash('success', 'Rendición rechazada.');

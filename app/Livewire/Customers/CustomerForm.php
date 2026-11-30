@@ -100,6 +100,7 @@ class CustomerForm extends Component
 
     public function save(CustomerService $service)
     {
+        abort_unless(Auth::user()?->can($this->customerId ? 'customers.update' : 'customers.create'), 403);
         $this->validate();
 
         $data = [

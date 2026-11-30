@@ -21,8 +21,24 @@ class LoanApprovalService
         }
 
         return DB::transaction(function () use ($app, $data, $actorId) {
+            $lockedApp = LoanApplication::lockForUpdate()->find($app->id);
+            abort_if($lockedApp->status !== 'under_review', 422, 'La solicitud no está en evaluación.');
+            if ($lockedApp->decisions()->where('decision', 'approved')->exists()) {
+                throw new \RuntimeException('La solicitud ya fue aprobada.');
+            }
+            $version = $lockedApp->version;
+            if ($version) {
+                $amt = (string) $data['approved_amount'];
+                if (bccomp($amt, (string) $version->min_amount, 2) < 0 || bccomp($amt, (string) $version->max_amount, 2) > 0) {
+                    throw new \InvalidArgumentException('Monto aprobado fuera de rango del producto.');
+                }
+                if ((int) $data['approved_installments'] < $version->min_installments || (int) $data['approved_installments'] > $version->max_installments) {
+                    throw new \InvalidArgumentException('Cuotas aprobadas fuera de rango del producto.');
+                }
+            }
+
             $decision = LoanDecision::create([
-                'loan_application_id' => $app->id,
+                'loan_application_id' => $lockedApp->id,
                 'actor_id' => $actorId,
                 'decision' => 'approved',
                 'approved_amount' => $data['approved_amount'],
@@ -30,7 +46,7 @@ class LoanApprovalService
                 'reason' => $data['reason'] ?? null,
                 'decided_at' => now(),
             ]);
-            $app->update(['status' => 'approved']);
+            $lockedApp->update(['status' => 'approved']);
             return $decision;
         });
     }

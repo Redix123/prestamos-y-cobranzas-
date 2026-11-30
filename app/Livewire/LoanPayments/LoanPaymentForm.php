@@ -43,6 +43,7 @@ class LoanPaymentForm extends Component
 
     public function save(LoanPaymentService $service)
     {
+        abort_unless(Auth::user()?->can('loan_payments.create'), 403);
         $this->validate([
             'loan_id' => 'required|exists:loans,id',
             'amount' => 'required|numeric|min:0.01',

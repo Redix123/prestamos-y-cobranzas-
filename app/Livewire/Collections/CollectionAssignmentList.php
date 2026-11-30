@@ -20,6 +20,7 @@ class CollectionAssignmentList extends Component
 
     public function assign(CollectionAssignmentService $service): void
     {
+        abort_unless(Auth::user()?->can('collection_assignments.manage'), 403);
         $this->validate(['loan_id' => 'required|exists:loans,id', 'collector_id' => 'required|exists:users,id']);
         $loan = Loan::findOrFail($this->loan_id);
         $service->assign($loan, $this->collector_id, Auth::id(), $this->reason);

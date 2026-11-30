@@ -25,6 +25,7 @@ class CustomerShow extends Component
 
     public function uploadDocument(CustomerService $service): void
     {
+        abort_unless(Auth::user()?->can('customers.documents.upload'), 403);
         $this->validate([
             'file' => 'required|file|mimes:pdf,jpg,jpeg,png|max:5120',
             'document_category' => 'required|string|max:100',
@@ -38,6 +39,7 @@ class CustomerShow extends Component
 
     public function removeDocument(int $id, CustomerService $service): void
     {
+        abort_unless(Auth::user()?->can('customers.documents.remove'), 403);
         $doc = CustomerDocument::findOrFail($id);
         if ($doc->customer_id !== $this->customer->id) {
             abort(403);
@@ -49,6 +51,7 @@ class CustomerShow extends Component
 
     public function toggleStatus(CustomerService $service): void
     {
+        abort_unless(Auth::user()?->can('customers.change_status'), 403);
         $new = $this->customer->status === 'active' ? 'inactive' : 'active';
         $service->changeStatus($this->customer, $new, Auth::id());
         $this->customer->refresh();

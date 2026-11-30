@@ -56,6 +56,7 @@ class LoanApplicationForm extends Component
 
     public function save(LoanApplicationService $service)
     {
+        abort_unless(Auth::user()?->can($this->applicationId ? 'loan_applications.update' : 'loan_applications.create'), 403);
         $this->validate();
         $data = [
             'customer_id' => $this->customer_id,
@@ -81,6 +82,7 @@ class LoanApplicationForm extends Component
 
     public function submit(LoanApplicationService $service)
     {
+        abort_unless(Auth::user()?->can('loan_applications.submit'), 403);
         if (!$this->applicationId) {
             $this->save($service);
         }

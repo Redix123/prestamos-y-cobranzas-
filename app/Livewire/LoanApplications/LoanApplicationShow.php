@@ -40,6 +40,7 @@ class LoanApplicationShow extends Component
 
     public function evaluate(LoanEvaluationService $service): void
     {
+        abort_unless(Auth::user()?->can('loan_applications.evaluate'), 403);
         $this->validate([
             'declared_monthly_income' => 'required|numeric|min:0',
             'declared_monthly_expenses' => 'required|numeric|min:0',
@@ -59,6 +60,7 @@ class LoanApplicationShow extends Component
 
     public function approve(LoanApprovalService $service): void
     {
+        abort_unless(Auth::user()?->can('loan_applications.approve'), 403);
         $this->validate([
             'approved_amount' => 'required|numeric|min:0.01',
             'approved_installments' => 'required|integer|min:1',
@@ -74,6 +76,7 @@ class LoanApplicationShow extends Component
 
     public function reject(LoanApprovalService $service): void
     {
+        abort_unless(Auth::user()?->can('loan_applications.reject'), 403);
         $this->validate(['decision_reason' => 'required|string']);
         $service->reject($this->application, $this->decision_reason, Auth::id());
         $this->application->refresh()->load('decisions.actor');
@@ -82,6 +85,7 @@ class LoanApplicationShow extends Component
 
     public function formalize(LoanOriginationService $service): void
     {
+        abort_unless(Auth::user()?->can('loan_applications.approve') || Auth::user()?->can('loans.disburse'), 403);
         $loan = $service->formalize($this->application, $this->disbursement_date, Auth::id());
         session()->flash('success', 'Crédito formalizado.');
         $this->redirectRoute('loans.show', $loan);
@@ -89,6 +93,7 @@ class LoanApplicationShow extends Component
 
     public function cancel(LoanApplicationService $service): void
     {
+        abort_unless(Auth::user()?->can('loan_applications.cancel'), 403);
         $this->validate(['decision_reason' => 'required|string']);
         $service->cancel($this->application, $this->decision_reason, Auth::id());
         $this->application->refresh();

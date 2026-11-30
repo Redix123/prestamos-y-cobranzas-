@@ -39,6 +39,7 @@ class CreditProductForm extends Component
 
     public function save(CreditProductService $service)
     {
+        abort_unless(Auth::user()?->can($this->productId ? 'credit_products.update' : 'credit_products.create'), 403);
         $this->validate();
         $data = [
             'code' => $this->code,

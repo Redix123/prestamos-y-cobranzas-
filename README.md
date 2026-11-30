@@ -88,13 +88,19 @@ Sistema web de préstamos y cobranzas para una empresa prestamista peruana. Moda
 - **Planificado:** Livewire, Tailwind CSS, PWA (fase posterior), MariaDB 11.8.9 (independiente, puerto 3308).
 
 ### Estado actual del desarrollo
-- Fase 0 completada: Laravel inicializado, Git configurado, documentación base creada.
-- Fases 1–10: NO INICIADAS.
+- Fases 0–10 completadas: Autenticación y RBAC, Clientes y Expedientes, Productos Crediticios Versionados, Motor Financiero y Simulador, Originación y Desembolsos DEMO, Pagos y Morosidad DEMO, Caja y Tesorería DEMO, Cobradores y Rendiciones DEMO, Dashboard y Reportes CSV, y Hardening de Seguridad y Pruebas Integrales (192 pruebas automatizadas aprobadas).
 
 ### Estructura de documentación
 - `docs/ALCANCE_FUNCIONAL.md` — alcance y módulos.
-- `docs/REGLAS_NEGOCIO.md` — reglas funcionales propuestas.
-- `docs/ROADMAP.md` — fases de desarrollo.
+- `docs/REGLAS_NEGOCIO.md` — reglas funcionales propuestas e implementadas.
+- `docs/ROADMAP.md` — fases de desarrollo (Fases 0–10 completadas).
+- `docs/MOTOR_FINANCIERO.md` — fórmulas e invariantes del motor.
+- `docs/FLUJO_CREDITICIO.md` — flujo de solicitudes, aprobación y desembolso.
+- `docs/PAGOS_Y_MOROSIDAD.md` — imputación, reversiones y tramos de mora.
+- `docs/CAJA_TESORERIA.md` — sesiones de caja, arqueo y tesorería.
+- `docs/GESTION_COBRADORES.md` — cartera asignada, custodia y rendiciones.
+- `docs/REPORTES_FINANCIEROS.md` — KPIs y exportación CSV.
+- `docs/SEGURIDAD_Y_DESPLIEGUE.md` — hardening de seguridad y guía de puesta en producción.
 - `AGENTS.md` — instrucciones para agentes de IA.
 
 ### Advertencia

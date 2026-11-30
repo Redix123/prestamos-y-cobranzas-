@@ -70,6 +70,7 @@ class CreditProductVersionForm extends Component
 
     public function save(CreditProductService $service)
     {
+        abort_unless(Auth::user()?->can($this->versionId ? 'credit_products.update' : 'credit_products.create'), 403);
         $this->validate();
 
         $calendar = [];
@@ -107,6 +108,7 @@ class CreditProductVersionForm extends Component
 
         if ($this->versionId) {
             $version = CreditProductVersion::findOrFail($this->versionId);
+            abort_unless($version->credit_product_id === $this->product->id, 404);
             $service->updateVersion($version, $data);
             session()->flash('success', 'Versión actualizada.');
         } else {
@@ -114,7 +116,7 @@ class CreditProductVersionForm extends Component
             session()->flash('success', 'Versión creada.');
         }
 
-        return redirect()->route('credit-products.show', $this->product);
+        $this->redirectRoute('credit-products.show', $this->product);
     }
 
     public function render()

@@ -21,6 +21,7 @@ class CashBoxList extends Component
 
     public function createBox(CashBoxService $service): void
     {
+        abort_unless(Auth::user()?->can('cash_boxes.manage'), 403);
         $this->validate(['code' => 'required|string|max:30|unique:cash_boxes,code', 'name' => 'required|string|max:150']);
         $service->create(['code' => $this->code, 'name' => $this->name, 'description' => $this->description], Auth::id());
         $this->reset(['code','name','description']);
@@ -29,6 +30,7 @@ class CashBoxList extends Component
 
     public function openSession(int $boxId, CashSessionService $service): void
     {
+        abort_unless(Auth::user()?->can('cash_sessions.open'), 403);
         $box = CashBox::findOrFail($boxId);
         $service->open($box, $this->opening_amount ?: '0', Auth::id());
         session()->flash('success', 'Sesión abierta.');

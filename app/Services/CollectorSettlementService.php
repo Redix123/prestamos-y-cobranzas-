@@ -14,11 +14,18 @@ class CollectorSettlementService
     public function create(int $collectorId, array $movementIds, string $deliveredAmount, ?int $cashSessionId, int $actorId): CollectorSettlement
     {
         return DB::transaction(function () use ($collectorId, $movementIds, $deliveredAmount, $cashSessionId, $actorId) {
+            $alreadySettled = CollectorSettlementItem::whereIn('collector_cash_movement_id', $movementIds)
+                ->whereHas('settlement', fn ($q) => $q->whereIn('status', ['submitted', 'accepted']))
+                ->exists();
+            abort_if($alreadySettled, 422, 'Uno o más recibos ya fueron incluidos en otra rendición.');
+
             $expected = '0.00';
             $movements = CollectorCashMovement::whereIn('id', $movementIds)
                 ->where('collector_id', $collectorId)
                 ->where('movement_type', 'receipt')
                 ->get();
+            abort_if($movements->isEmpty(), 422, 'Debe seleccionar al menos un cobro válido.');
+
             foreach ($movements as $m) {
                 $expected = bcadd($expected, (string) $m->amount, 2);
             }
@@ -43,17 +50,15 @@ class CollectorSettlementService
                 ]);
             }
 
-            // record outflow in collector custody
-            foreach ($movements as $m) {
-                CollectorCashMovement::create([
-                    'collector_id' => $collectorId,
-                    'movement_type' => 'settlement',
-                    'direction' => 'outflow',
-                    'amount' => $m->amount,
-                    'description' => 'Rendición '.$settlement->id,
-                    'recorded_at' => now(),
-                ]);
-            }
+            // record outflow in collector custody for actual delivered amount
+            CollectorCashMovement::create([
+                'collector_id' => $collectorId,
+                'movement_type' => 'settlement',
+                'direction' => 'outflow',
+                'amount' => $deliveredAmount,
+                'description' => 'Rendición '.$settlement->id,
+                'recorded_at' => now(),
+            ]);
 
             return $settlement->fresh();
         });
@@ -104,19 +109,15 @@ class CollectorSettlementService
             'reviewed_at' => now(),
             'notes' => $reason,
         ]);
-        // reverse custody outflows (re-add)
-        foreach ($settlement->items as $item) {
-            if ($item->movement) {
-                CollectorCashMovement::create([
-                    'collector_id' => $settlement->collector_id,
-                    'movement_type' => 'adjustment',
-                    'direction' => 'inflow',
-                    'amount' => $item->amount,
-                    'description' => 'Reversión rendición '.$settlement->id,
-                    'recorded_at' => now(),
-                ]);
-            }
-        }
+        // reverse custody outflow for the delivered amount
+        CollectorCashMovement::create([
+            'collector_id' => $settlement->collector_id,
+            'movement_type' => 'adjustment',
+            'direction' => 'inflow',
+            'amount' => $settlement->delivered_amount,
+            'description' => 'Reversión rendición '.$settlement->id,
+            'recorded_at' => now(),
+        ]);
         return $settlement->fresh();
     }
 }

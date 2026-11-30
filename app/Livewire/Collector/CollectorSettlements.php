@@ -16,6 +16,7 @@ class CollectorSettlements extends Component
 
     public function submit(CollectorSettlementService $service): void
     {
+        abort_unless(Auth::user()?->can('collector_settlements.create'), 403);
         $this->validate(['delivered_amount' => 'required|numeric|min:0.01', 'selected' => 'required|array|min:1']);
         $user = Auth::user();
         $service->create($user->id, $this->selected, $this->delivered_amount, null, $user->id);

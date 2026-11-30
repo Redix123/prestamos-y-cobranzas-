@@ -29,6 +29,7 @@ class CreditProductShow extends Component
 
     public function newVersion(int $versionId, CreditProductService $service): void
     {
+        abort_unless(Auth::user()?->can('credit_products.create'), 403);
         $v = CreditProductVersion::findOrFail($versionId);
         abort_unless($v->credit_product_id === $this->product->id, 404);
         $new = $service->createNewVersionFrom($v, Auth::id());

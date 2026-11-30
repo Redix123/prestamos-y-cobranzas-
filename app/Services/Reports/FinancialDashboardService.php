@@ -127,12 +127,7 @@ class FinancialDashboardService
             if ($m->direction === 'inflow') $total = bcadd($total, (string) $m->amount, 2);
             else $total = bcsub($total, (string) $m->amount, 2);
         }
-        // subtract accepted settlements
-        $settled = '0.00';
-        foreach (\App\Models\CollectorSettlement::where('status', 'accepted')->get() as $s) {
-            $settled = bcadd($settled, (string) $s->delivered_amount, 2);
-        }
-        return bcsub($total, $settled, 2);
+        return $total;
     }
 
     public function disbursementsWithoutCashLink(): int
