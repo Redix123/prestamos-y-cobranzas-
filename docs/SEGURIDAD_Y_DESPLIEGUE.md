@@ -75,3 +75,24 @@ Durante la Fase 10 se realizó una auditoría integral de extremo a extremo sobr
 - [ ] Definir política contractual de feriados e interés moratorio antes de habilitar cobro de mora.
 - [ ] Aprobar plantillas contractuales definitivas antes de retirar la leyenda DEMO.
 - [ ] Configurar respaldos automatizados diarios de MariaDB y del almacenamiento privado (`storage/app/private`).
+
+---
+
+## 3. Solución de problemas
+
+### Error 419 «Page Expired» al guardar un formulario
+El error 419 indica que el token CSRF de la página no coincide con la sesión del servidor. No es un fallo de la operación ni de la base de datos: la página quedó desactualizada respecto de la sesión.
+
+Causas habituales:
+- La página estuvo abierta más de `SESSION_LIFETIME` minutos (120 por defecto).
+- Se cambió `APP_KEY`, `APP_NAME`, `SESSION_COOKIE` o se limpiaron las sesiones de la base de datos.
+- Se alternó entre `localhost` y `127.0.0.1` (las cookies no se comparten entre ambos hosts).
+- Se reinició el navegador o se borraron cookies con el formulario abierto.
+
+Solución:
+1. Recargar la página con `Ctrl + F5` y volver a enviar el formulario.
+2. Si persiste, borrar las cookies del sitio (o usar una ventana de incógnito).
+3. Iniciar sesión nuevamente.
+4. En el servidor, si se modificó configuración: `C:\php84\php.exe artisan optimize:clear`.
+
+La aplicación cuenta con `resources/views/errors/419.blade.php`, que muestra un mensaje en español con accesos directos para recargar o volver al inicio de sesión.

@@ -351,4 +351,16 @@ class Phase10IntegrationAndSecurityTest extends TestCase
             ->call('openCreate')
             ->assertForbidden();
     }
+
+    public function test_users_page_renders_livewire_csrf_bootstrap(): void
+    {
+        $superadmin = $this->makeUser('superadmin');
+
+        $response = $this->actingAs($superadmin)->get('/users');
+        $response->assertOk();
+
+        $html = $response->getContent();
+        $this->assertStringContainsString('data-csrf', $html, 'Livewire script tag must expose the CSRF token.');
+        $this->assertStringContainsString('livewire', $html);
+    }
 }
