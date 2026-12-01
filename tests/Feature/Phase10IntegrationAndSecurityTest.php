@@ -321,4 +321,34 @@ class Phase10IntegrationAndSecurityTest extends TestCase
         $response->assertHeader('X-Content-Type-Options', 'nosniff');
         $response->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     }
+
+    public function test_superadmin_can_manage_users_and_roles(): void
+    {
+        $superadmin = $this->makeUser('superadmin');
+        $gerente = $this->makeUser('gerente');
+
+        $this->actingAs($superadmin)->get('/users')->assertOk();
+        $this->actingAs($superadmin)->get('/settings')->assertOk();
+
+        Livewire::actingAs($superadmin)
+            ->test(\App\Livewire\Users\UserList::class)
+            ->call('openCreate')
+            ->set('name', 'Cajero Principal')
+            ->set('email', 'cajero@empresa.pe')
+            ->set('password', 'PasswordSegura123!')
+            ->set('password_confirmation', 'PasswordSegura123!')
+            ->set('selectedRole', 'cajero')
+            ->call('save')
+            ->assertHasNoErrors();
+
+        $created = User::where('email', 'cajero@empresa.pe')->first();
+        $this->assertNotNull($created);
+        $this->assertTrue($created->hasRole('cajero'));
+
+        // Gerente can view users but cannot create users
+        Livewire::actingAs($gerente)
+            ->test(\App\Livewire\Users\UserList::class)
+            ->call('openCreate')
+            ->assertForbidden();
+    }
 }

@@ -14,7 +14,7 @@ Route::middleware(['auth'])->group(function () {
         ->middleware('permission:dashboard.financial.view')
         ->name('dashboard');
 
-    Route::get('/users', [UserController::class, 'index'])
+    Route::get('/users', \App\Livewire\Users\UserList::class)
         ->middleware('permission:users.view')
         ->name('users.index');
 
