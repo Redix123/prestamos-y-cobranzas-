@@ -177,6 +177,7 @@ Empresa prestamista peruana con operaciones de crédito a personas naturales y/o
 - Fase 8: ✅ Cobradores, asignaciones, gestiones, pagos en campo, custodia, rendiciones (DEMO).
 - Fase 9: ✅ Dashboard financiero, reportes, exportación CSV.
 - Fase 10: ✅ Pruebas integrales E2E, hardening de seguridad, cabeceras HTTP y guía de despliegue.
+- Fase 11: ✅ Publicación comunitaria: README, guía funcional completa, contribución, seguridad, código de conducta, changelog y licencia MIT.
 
 ## 15. Fuera del alcance inicial
 - SaaS multiempresa.

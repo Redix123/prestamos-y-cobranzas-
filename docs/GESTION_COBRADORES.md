@@ -15,6 +15,7 @@
 
 ## Pagos en campo
 - Reutiliza LoanPaymentService. Cobrador registra pagos de su cartera.
+- **Estado actual:** el permiso `collector_payments.create` y el servicio de custodia existen, pero la pantalla de registro de pago en campo aún no está implementada. Es una de las principales tareas pendientes.
 
 ## Custodia
 - Saldo = ingresos - entregas aceptadas. Centavos exactos.

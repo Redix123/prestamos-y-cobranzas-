@@ -1,9 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "prestamos-cobranzas/app",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "Sistema web de gestión de préstamos y cobranzas para empresas prestamistas de Perú.",
+    "keywords": ["laravel", "livewire", "prestamos", "cobranzas", "creditos", "finanzas", "peru"],
     "license": "MIT",
     "require": {
         "php": "^8.4",

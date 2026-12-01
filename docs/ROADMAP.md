@@ -15,6 +15,7 @@
 | 8 | Cobradores y recuperación | ✅ COMPLETADA |
 | 9 | Dashboard y reportes | ✅ COMPLETADA |
 | 10 | Pruebas integrales, seguridad y despliegue | ✅ COMPLETADA |
+| 11 | Publicación y documentación comunitaria | ✅ COMPLETADA |
 
 ---
 
@@ -93,6 +94,15 @@
 - **Entregables:** Auditoría de seguridad, protección de acciones Livewire e IDOR, cabeceras HTTP de seguridad, corrección de custodia/rendiciones/reversiones, sanitización CSV, suite E2E y guía de despliegue.
 - **Criterios de aceptación:** Sistema estable, seguro y verificado con suite completa. (Cumplido)
 - **Implementado:** `SecurityHeadersMiddleware`, autorizaciones server-side en todos los componentes Livewire, cierre automático de préstamos pagados y reapertura en reversión, corrección de custodia sin doble resta, sanitización anti-fórmulas en CSV, `Phase10IntegrationAndSecurityTest` y `docs/SEGURIDAD_Y_DESPLIEGUE.md`. 192 pruebas passed (435 assertions).
+
+---
+
+## Fase 11 — Publicación y documentación comunitaria ✅ COMPLETADA
+- **Objetivo:** Preparar el proyecto como contribución abierta a la comunidad.
+- **Dependencias:** Fases 0–10.
+- **Entregables:** README comunitario, guía funcional completa, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, CHANGELOG, LICENSE MIT y metadatos de Composer.
+- **Criterios de aceptación:** Documentación completa, licencia definida y suite en verde. (Cumplido)
+- **Implementado:** `docs/GUIA_FUNCIONAL.md`, `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md` y `LICENSE` (MIT). 194 pruebas passed.
 
 ---
 

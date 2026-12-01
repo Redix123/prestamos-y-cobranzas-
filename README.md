@@ -1,185 +1,222 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Préstamos y Cobranzas
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Sistema web de gestión crediticia para empresas prestamistas de Perú**, publicado como contribución a la comunidad bajo licencia MIT.
 
-## About Laravel
+Administra el ciclo completo del crédito —clientes, originación, aprobación, desembolso, cronogramas, pagos, morosidad, caja, cobradores y reportes— con cálculos financieros en centavos exactos y un entorno **DEMO** seguro para aprender, probar y adaptar.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+![PHP](https://img.shields.io/badge/PHP-8.4-777BB4?logo=php&logoColor=white)
+![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white)
+![Livewire](https://img.shields.io/badge/Livewire-4-4E56A6)
+![MariaDB](https://img.shields.io/badge/MariaDB-11.8-003545?logo=mariadb&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-194%20passing-brightgreen)
+![License](https://img.shields.io/badge/license-MIT-blue)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+> **Aviso:** es un sistema de referencia y uso interno. No procesa dinero real por defecto, no reemplaza asesoría legal/contable y no debe usarse con datos personales reales en desarrollo.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## ¿Por qué este proyecto?
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+La mayoría de sistemas de préstamos son cerrados, costosos o difíciles de auditar. Este proyecto nace como una **implementación abierta y documentada** de las operaciones típicas de una prestamista peruana:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Cálculo financiero transparente (TEA, amortización francesa y capital constante).
+- Trazabilidad de cada decisión y movimiento de dinero.
+- Separación estricta de roles y permisos.
+- Reglas de integridad: nada de editar saldos a mano ni alterar historial.
+- Documentación funcional y técnica en español.
 
-## Laravel Sponsors
+Puedes usarlo para aprender, como base para tu propia implementación o para proponer mejoras a la comunidad.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+---
 
-### Premium Partners
+## ¿Qué puedes hacer con el sistema?
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+| Módulo | Capacidades principales |
+|---|---|
+| **Dashboard financiero** | Capital desembolsado, pendiente y vencido; recaudación; intereses cobrados; créditos activos y en mora; custodia pendiente; alertas de desembolsos sin caja. Filtro por fechas. |
+| **Clientes** | Alta y edición de personas naturales/jurídicas, DNI/CE/Pasaporte/RUC, contacto, dirección, ocupación, estado; expediente documental privado; historial de préstamos y pagos. |
+| **Productos crediticios** | Productos con código único; versiones con frecuencia diaria/semanal/mensual, amortización francesa o capital constante, TEA, montos y cuotas mínimas/máximas, calendario; publicación e historial de versiones. |
+| **Simulador** | Selección de producto y versión publicada; monto, cuotas y fecha; cronograma completo con interés, capital, cuota y saldo; totales. No persiste datos. |
+| **Solicitudes** | Registro, edición de borradores, presentación, evaluación (ingresos, egresos, obligaciones, capacidad de pago y recomendación), aprobación con monto/cuotas, rechazo y cancelación; trazabilidad de decisiones. |
+| **Préstamos** | Formalización desde solicitud aprobada, cronograma versionado, recálculo por fecha real, desembolso DEMO con medio/referencia/evidencia y vínculo opcional a caja, eventos e historial. |
+| **Pagos** | Pago programado, anticipo a capital y cancelación total; imputación automática a interés y capital; comprobante interno; idempotencia; reversión auditada con contramovimientos. |
+| **Morosidad** | Cuotas vencidas por crédito, días de atraso, capital e interés exigible y clasificación (atraso inicial, mora temprana, intermedia y prolongada). |
+| **Caja y tesorería** | Cajas, apertura/cierre de sesiones, saldo esperado, arqueo con diferencia justificada, movimientos y vista global de tesorería. |
+| **Cobradores** | Asignación de cartera, panel del cobrador, cartera asignada, gestiones (visita, contacto, sin contacto, compromiso, otro) y promesas de pago. |
+| **Rendiciones** | Custodia por cobrador, rendición de recibos, monto esperado/entregado/diferencia, aceptación con ingreso a caja y rechazo con reversión; prohibido autoaprobar. |
+| **Reportes** | Exportación CSV de cartera y de caja/tesorería con BOM UTF-8, delimitador `;` y protección contra inyección de fórmulas. |
+| **Usuarios y roles** | Alta/edición de usuarios, contraseñas, búsqueda y asignación de uno de los 6 roles; permisos validados en el servidor. |
 
-## Contributing
+**Roles disponibles:** `superadmin`, `gerente`, `analista`, `cajero`, `cobrador` y `auditor`.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+La documentación completa de cada pantalla, campo, regla y flujo está en **[docs/GUIA_FUNCIONAL.md](docs/GUIA_FUNCIONAL.md)**.
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Stack tecnológico
 
-## Security Vulnerabilities
+- **Backend:** PHP 8.4, Laravel 12, Livewire 4, Fortify, Spatie Permission.
+- **Frontend:** Blade, Tailwind CSS 4, Vite.
+- **Base de datos:** MariaDB 11.8 / MySQL 8 (probado en MariaDB 11.8, puerto 3308). SQLite disponible para pruebas locales.
+- **Calidad:** PHPUnit 11, Laravel Pint, 194 pruebas automatizadas.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## Instalacion y ejecucion local (Prestamos y Cobranzas)
+## Requisitos
 
-### Requisitos
-- PHP 8.2+
-- Composer 2.x
-- Node.js 20+ y npm
-- MariaDB 10.4+ (servicio XAMPP)
+- PHP **8.4** con extensiones `bcmath`, `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `curl`, `xml`, `intl` y `zip`.
+- Composer 2.x.
+- Node.js 20+ y npm.
+- MariaDB 11.8+ o MySQL 8+ (o SQLite para desarrollo).
+- Git.
 
-### Instalacion
-1. Clonar el repositorio.
-2. Ejecutar `composer install`.
-3. Copiar `.env.example` a `.env` y ajustar variables.
-4. Ejecutar `php artisan key:generate`.
-5. Configurar base de datos en `.env` (DB_CONNECTION, DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD).
-6. Ejecutar `npm install` y `npm run build` (o `npm run dev` en desarrollo).
+---
 
-### Ejecucion
-- Servidor de desarrollo: `php artisan serve`
-- Cola de trabajos: `php artisan queue:work`
-- Vite (assets): `npm run dev`
+## Instalación rápida
 
-### Notas
-- No ejecutar migraciones sobre bases existentes sin autorizacion.
-- MariaDB del entorno XAMPP escucha en el puerto 3306 (verificar servicio activo).
+```bash
+git clone <url-de-tu-repositorio>
+cd prestamos-cobranzas
 
-## Préstamos y Cobranzas
-
-Sistema web de préstamos y cobranzas para una empresa prestamista peruana. Modalidades de pago: diario, semanal y mensual.
-
-### Stack tecnológico
-- **Confirmado:** PHP 8.4.26 (C:\php84\php.exe), Laravel 12.72.0, Composer 2.10.2, Node.js 24.14.1, npm 11.11.0, Git.
-- **Planificado:** Livewire, Tailwind CSS, PWA (fase posterior), MariaDB 11.8.9 (independiente, puerto 3308).
-
-### Estado actual del desarrollo
-- Fases 0–10 completadas: Autenticación y RBAC, Clientes y Expedientes, Productos Crediticios Versionados, Motor Financiero y Simulador, Originación y Desembolsos DEMO, Pagos y Morosidad DEMO, Caja y Tesorería DEMO, Cobradores y Rendiciones DEMO, Dashboard y Reportes CSV, y Hardening de Seguridad y Pruebas Integrales (192 pruebas automatizadas aprobadas).
-
-### Estructura de documentación
-- `docs/ALCANCE_FUNCIONAL.md` — alcance y módulos.
-- `docs/REGLAS_NEGOCIO.md` — reglas funcionales propuestas e implementadas.
-- `docs/ROADMAP.md` — fases de desarrollo (Fases 0–10 completadas).
-- `docs/MOTOR_FINANCIERO.md` — fórmulas e invariantes del motor.
-- `docs/FLUJO_CREDITICIO.md` — flujo de solicitudes, aprobación y desembolso.
-- `docs/PAGOS_Y_MOROSIDAD.md` — imputación, reversiones y tramos de mora.
-- `docs/CAJA_TESORERIA.md` — sesiones de caja, arqueo y tesorería.
-- `docs/GESTION_COBRADORES.md` — cartera asignada, custodia y rendiciones.
-- `docs/REPORTES_FINANCIEROS.md` — KPIs y exportación CSV.
-- `docs/SEGURIDAD_Y_DESPLIEGUE.md` — hardening de seguridad y guía de puesta en producción.
-- `AGENTS.md` — instrucciones para agentes de IA.
-
-### Advertencia
-Los datos financieros son sensibles. No usar datos reales en desarrollo ni pruebas. No publicar credenciales.
-
-## Dashboard y reportes
-Rutas: /dashboard, /reports. Exportación CSV.
-
-## Cobradores y recuperación:
-Rutas: /collector, /collection-assignments. Panel móvil.
-
-## Caja y tesorería:
-Rutas: /cash-boxes, /treasury. Entorno DEMO.
-
-## Pagos y morosidad:
-Rutas: /loan-payments, /delinquency. Comprobante interno DEMO.
-
-## Simulador de préstamos:
-Ruta: /loan-simulator (requiere permiso loan_simulations.view).
-Pruebas financieras: `C:\php84\php.exe artisan test`
-
-## Servidor local (usar --no-reload en este entorno)
-```
-C:\php84\php.exe artisan serve --port=8080 --no-reload
+composer install
+cp .env.example .env          # Windows PowerShell: Copy-Item .env.example .env
+php artisan key:generate
 ```
 
-## Ejecución de la Fase 1
+Configura la base de datos en `.env`:
 
-### PHP 8.4 (obligatorio para este proyecto)
-El sistema tiene PHP 8.2 (XAMPP), 8.3 y 8.4. Usar siempre PHP 8.4:
-```
-C:\php84\php.exe -v
-```
-Composer:
-```
-C:\php84\php.exe C:\ProgramData\ComposerSetup\bin\composer.phar install
-```
-Artisan:
-```
-C:\php84\php.exe artisan serve
-```
-Pruebas:
-```
-C:\php84\php.exe artisan test
-```
-No usar `php` a secas (resolvería a PHP 8.2 de XAMPP).
-
-### Instalar dependencias
-```
-C:\php84\php.exe C:\ProgramData\ComposerSetup\bin\composer.phar install
-npm install
+```dotenv
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3308
+DB_DATABASE=prestamos_cobranzas_dev
+DB_USERNAME=prestamos_dev
+DB_PASSWORD=
 ```
 
-### Compilar frontend
-```
-npm run build
-```
+Crea una base **vacía** y ejecuta:
 
-### Migrar base de datos (desarrollo)
-```
+```bash
 php artisan migrate
 php artisan db:seed --class=RoleAndPermissionSeeder
-```
-
-### Crear superadministrador
-```
 php artisan app:make-superadmin
+npm install
+npm run build
+php artisan serve
 ```
-(Solicita nombre, correo y contraseña de forma interactiva.)
 
-### Iniciar sesión
-- URL local: http://localhost:8000/login (con `php artisan serve`)
-- Redirige al dashboard tras autenticarse.
+Abre `http://127.0.0.1:8000/login` e ingresa con el superadministrador que acabas de crear.
 
-### Ejecutar pruebas
+> **Importante:** nunca ejecutes `migrate:fresh`, `migrate:refresh` o `db:wipe` sobre una base con información real. El proyecto está pensado para bases nuevas o de desarrollo.
+
+### Windows (entorno de referencia)
+
+```powershell
+C:\php84\php.exe artisan migrate
+C:\php84\php.exe artisan app:make-superadmin
+C:\php84\php.exe artisan serve --port=8001
 ```
+
+---
+
+## Pruebas
+
+```bash
 php artisan test
+# o
+composer test
 ```
 
-## License
+- Usa una base **independiente** (`prestamos_cobranzas_test`) configurada en `phpunit.xml` / `.env.testing`.
+- Cubre motor financiero, originación, pagos, reversiones, caja, rendiciones, reportes, permisos y cabeceras de seguridad.
+- Estado actual: **194 pruebas, 444 aserciones**.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## Estructura del proyecto
+
+```text
+app/
+  Http/Controllers/       Controladores (reportes, documentos, usuarios)
+  Http/Middleware/        Cabeceras de seguridad
+  Livewire/               Componentes de interfaz por módulo
+  Models/                 Modelos Eloquent
+  Services/               Reglas de negocio y motor financiero
+  Services/Finance/       Cálculos, cronogramas y simulaciones
+docs/                     Documentación funcional y técnica
+resources/views/          Vistas Blade
+routes/web.php            Rutas de la aplicación
+tests/                    Pruebas unitarias y de integración
+database/migrations/      Esquema de base de datos
+database/seeders/         Roles, permisos y datos iniciales
+```
+
+---
+
+## Documentación
+
+| Documento | Contenido |
+|---|---|
+| [docs/GUIA_FUNCIONAL.md](docs/GUIA_FUNCIONAL.md) | **Todo lo que hace el sistema**, módulo por módulo, roles, flujos, permisos y limitaciones. |
+| [docs/ALCANCE_FUNCIONAL.md](docs/ALCANCE_FUNCIONAL.md) | Alcance, objetivos y módulos. |
+| [docs/REGLAS_NEGOCIO.md](docs/REGLAS_NEGOCIO.md) | Reglas de negocio implementadas y pendientes de validación. |
+| [docs/MOTOR_FINANCIERO.md](docs/MOTOR_FINANCIERO.md) | Fórmulas, métodos de amortización, redondeo e invariantes. |
+| [docs/FLUJO_CREDITICIO.md](docs/FLUJO_CREDITICIO.md) | Estados y flujo de solicitudes, aprobación y desembolso. |
+| [docs/PAGOS_Y_MOROSIDAD.md](docs/PAGOS_Y_MOROSIDAD.md) | Imputación, saldos, reversiones y morosidad. |
+| [docs/CAJA_TESORERIA.md](docs/CAJA_TESORERIA.md) | Cajas, sesiones, arqueo y tesorería. |
+| [docs/GESTION_COBRADORES.md](docs/GESTION_COBRADORES.md) | Cartera, gestiones, custodia y rendiciones. |
+| [docs/REPORTES_FINANCIEROS.md](docs/REPORTES_FINANCIEROS.md) | KPIs y exportaciones. |
+| [docs/SEGURIDAD_Y_DESPLIEGUE.md](docs/SEGURIDAD_Y_DESPLIEGUE.md) | Hardening, 419, despliegue y checklist de producción. |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Fases 0–10 completadas y trabajo futuro. |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Cómo contribuir, estándares y checklist de PR. |
+| [SECURITY.md](SECURITY.md) | Reporte responsable de vulnerabilidades. |
+| [CHANGELOG.md](CHANGELOG.md) | Historial de versiones y fases. |
+
+---
+
+## Estado actual y limitaciones conocidas
+
+**Completado:** fases 0 a 10 (autenticación y RBAC, clientes, productos versionados, motor financiero, originación y desembolsos DEMO, pagos y morosidad DEMO, caja y tesorería DEMO, cobradores y rendiciones DEMO, dashboard y reportes CSV, hardening y pruebas integrales).
+
+**Limitaciones actuales (documentadas, no ocultas):**
+
+- Todo el dinero es **DEMO**; los pagos y desembolsos reales están deshabilitados en producción por defecto.
+- Solo existen exportaciones CSV de **cartera** y **caja/tesorería**. Los reportes de recaudación, morosidad, desembolsos, cobradores y auditoría están definidos pero aún no tienen pantalla/exportación.
+- La **gestión de pagos en campo** existe en servicios y permisos, pero todavía no tiene formulario web para el cobrador.
+- Los pagos de oficina no ofrecen selector de sesión de caja; el vínculo automático a caja está disponible en desembolsos y rendiciones.
+- No hay PWA, modo offline, GPS, notificaciones, multi-sucursal, contabilidad, facturación electrónica ni integración SUNAT.
+- Las pruebas de concurrencia real (dos conexiones simultáneas) están documentadas como pendientes; sí existen bloqueos transaccionales y pruebas de integración.
+- La pantalla **Configuración** es un placeholder.
+
+El detalle de cada limitación y las ideas para contribuir están en la guía funcional y en el [ROADMAP](docs/ROADMAP.md).
+
+---
+
+## Contribuir
+
+Este proyecto se publica para que la comunidad lo use, lo critique y lo mejore. Toda contribución es bienvenida:
+
+1. Lee [CONTRIBUTING.md](CONTRIBUTING.md).
+2. Respeta el [Código de Conducta](CODE_OF_CONDUCT.md).
+3. Para vulnerabilidades, sigue [SECURITY.md](SECURITY.md) (no abras un issue público).
+4. Abre un issue describiendo el problema o la mejora antes de cambios grandes.
+5. Envía un pull request pequeño, con pruebas y documentación.
+
+Ideas de contribución: reportes faltantes, pagos en campo, PWA, pruebas de concurrencia, Docker, i18n, gráficos del dashboard y validación legal de tasas/mora.
+
+---
+
+## Licencia
+
+Distribuido bajo licencia **MIT**. Consulta [LICENSE](LICENSE).
+
+Puedes usar, modificar y distribuir el código libremente, manteniendo el aviso de copyright. El software se entrega **sin garantías**.
+
+---
+
+## Aviso legal y de datos
+
+- Este sistema **no constituye asesoría financiera, legal ni contable**.
+- Antes de usarlo con clientes reales, valida tasas (TEA), cronogramas, interés moratorio, contratos y tratamientos de datos con profesionales competentes y la normativa peruana aplicable (SBS/BCRP y protección de datos personales).
+- No almacenes datos personales reales en entornos de desarrollo o pruebas.
+- No publiques credenciales, archivos `.env` ni bases de datos con información de clientes.

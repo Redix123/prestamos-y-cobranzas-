@@ -29,6 +29,11 @@ Durante la Fase 10 se realizó una auditoría integral de extremo a extremo sobr
 
 ### D. Salvaguardas de Producción (Modo DEMO)
 - Tanto `LoanDisbursementService::confirm()` como `LoanPaymentService::pay()` bloquean operaciones financieras en `APP_ENV=production` salvo habilitación explícita tras validación legal y de tesorería.
+- La interfaz de confirmación de desembolso ya no envía la habilitación explícita, por lo que respeta el bloqueo.
+
+### E. Dependencias
+- `composer audit` sin avisos al cierre de la Fase 11 (Symfony 7.4.24/7.4.25, Serializer 8.1.13 y `web-auth/webauthn-lib` 5.3.17).
+- Revisa periódicamente con `composer audit` y mantén las dependencias actualizadas.
 
 ---
 

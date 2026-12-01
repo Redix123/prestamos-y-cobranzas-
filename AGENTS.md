@@ -44,6 +44,11 @@ El modelo de IA tiene capacidad limitada. Evitar operaciones extensas, análisis
 - docs/ALCANCE_FUNCIONAL.md
 - docs/REGLAS_NEGOCIO.md
 - docs/ROADMAP.md
+- docs/GUIA_FUNCIONAL.md
+- docs/SEGURIDAD_Y_DESPLIEGUE.md
+- CONTRIBUTING.md
+- SECURITY.md
+- CHANGELOG.md
 - README.md
 
 ## Entorno
