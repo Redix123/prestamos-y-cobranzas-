@@ -10,8 +10,8 @@ use Spatie\Permission\Models\Role;
 
 class MakeSuperAdminCommand extends Command
 {
-    protected $signature = 'app:make-superadmin';
-    protected $description = 'Create the initial superadmin user interactively';
+    protected $signature = 'app:make-superadmin {--update : Update existing user if email already exists}';
+    protected $description = 'Create or update the superadmin user interactively';
 
     public function handle(): int
     {
@@ -20,11 +20,16 @@ class MakeSuperAdminCommand extends Command
         $password = $this->secret('Password');
         $passwordConfirmation = $this->secret('Confirm password');
 
+        $emailRules = ['required', 'email', 'max:255'];
+        if (!$this->option('update')) {
+            $emailRules[] = 'unique:users,email';
+        }
+
         $validator = Validator::make(
             ['name' => $name, 'email' => $email, 'password' => $password],
             [
                 'name' => ['required', 'string', 'max:255'],
-                'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+                'email' => $emailRules,
                 'password' => ['required', 'string', 'min:8'],
             ]
         );
@@ -42,16 +47,19 @@ class MakeSuperAdminCommand extends Command
             return self::FAILURE;
         }
 
-        $user = User::create([
-            'name' => $name,
-            'email' => $email,
-            'password' => Hash::make($password),
-        ]);
+        $user = User::updateOrCreate(
+            ['email' => $email],
+            [
+                'name' => $name,
+                'password' => Hash::make($password),
+            ]
+        );
 
+        app(\Database\Seeders\RoleAndPermissionSeeder::class)->run();
         $role = Role::firstOrCreate(['name' => 'superadmin', 'guard_name' => 'web']);
-        $user->assignRole($role);
+        $user->syncRoles([$role]);
 
-        $this->info('Superadmin created successfully.');
+        $this->info('Superadmin created/updated successfully.');
         return self::SUCCESS;
     }
 }
