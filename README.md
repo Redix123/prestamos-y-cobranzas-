@@ -75,7 +75,7 @@ La documentación completa de cada pantalla, campo, regla y flujo está en **[do
 ## Instalación rápida
 
 ```bash
-git clone <url-de-tu-repositorio>
+git clone https://github.com/Redix123/prestamos-y-cobranzas-.git
 cd prestamos-cobranzas
 
 composer install
@@ -167,7 +167,7 @@ database/seeders/         Roles, permisos y datos iniciales
 | [docs/GESTION_COBRADORES.md](docs/GESTION_COBRADORES.md) | Cartera, gestiones, custodia y rendiciones. |
 | [docs/REPORTES_FINANCIEROS.md](docs/REPORTES_FINANCIEROS.md) | KPIs y exportaciones. |
 | [docs/SEGURIDAD_Y_DESPLIEGUE.md](docs/SEGURIDAD_Y_DESPLIEGUE.md) | Hardening, 419, despliegue y checklist de producción. |
-| [docs/ROADMAP.md](docs/ROADMAP.md) | Fases 0–10 completadas y trabajo futuro. |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Fases 0-11 completadas y trabajo futuro. |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Cómo contribuir, estándares y checklist de PR. |
 | [SECURITY.md](SECURITY.md) | Reporte responsable de vulnerabilidades. |
 | [CHANGELOG.md](CHANGELOG.md) | Historial de versiones y fases. |
@@ -176,7 +176,7 @@ database/seeders/         Roles, permisos y datos iniciales
 
 ## Estado actual y limitaciones conocidas
 
-**Completado:** fases 0 a 10 (autenticación y RBAC, clientes, productos versionados, motor financiero, originación y desembolsos DEMO, pagos y morosidad DEMO, caja y tesorería DEMO, cobradores y rendiciones DEMO, dashboard y reportes CSV, hardening y pruebas integrales).
+**Completado:** fases 0 a 11 (autenticación y RBAC, clientes, productos versionados, motor financiero, originación y desembolsos DEMO, pagos y morosidad DEMO, caja y tesorería DEMO, cobradores y rendiciones DEMO, dashboard y reportes CSV, hardening y pruebas integrales, publicación y documentación comunitaria).
 
 **Limitaciones actuales (documentadas, no ocultas):**
 
