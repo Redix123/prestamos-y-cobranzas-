@@ -70,7 +70,7 @@ class LoanShow extends Component
         abort_unless($this->selectedDisbursement, 422);
         $disb = LoanDisbursement::findOrFail($this->selectedDisbursement);
         abort_unless($disb->loan_id === $this->loan->id, 403);
-        $service->confirm($disb, Auth::id(), true, $this->cash_session_id);
+        $service->confirm($disb, Auth::id(), false, $this->cash_session_id);
         $this->loan->refresh()->load(['disbursements', 'events.actor']);
         session()->flash('success', 'Desembolso confirmado (DEMO).');
     }
